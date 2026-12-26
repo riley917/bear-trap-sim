@@ -27,6 +27,7 @@ label{font-size:12px;color:var(--mut);display:block;min-width:0}
 .slot{border-style:solid;border-color:var(--line);border-top-color:var(--t);border-radius:8px;text-align:center}
 .slot label{width:100%}.slot label.pic{width:auto;position:relative;cursor:pointer}.card .slot .pic input{position:absolute;inset:0;opacity:0;width:100%;padding:0}.slot .pic i{width:64px;height:64px;background-size:cover;background-position:center}.slot .x{font-size:10px;padding:2px 4px}
 .jrow{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;margin-top:6px}
+.card td input{padding:4px;font-size:12px;min-width:0}
 .gears{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;margin-top:6px}.tile{display:flex;flex-direction:column;align-items:center;padding:4px 0;min-width:0;border:2px solid var(--q);background:color-mix(in srgb,var(--q) 22%,var(--card))}.tile span{font-size:20px}.slot .tile small{font-size:9px;line-height:1.2;color:var(--ink)}.tile.on,button.tile.on{color:var(--ink);border-color:var(--ink);background:color-mix(in srgb,var(--q) 40%,var(--card))}
 .card .slot select{font-size:13px;letter-spacing:-.2px;padding:9px 1px;color:var(--ink);appearance:none;text-align:center;text-align-last:center;border-color:var(--acc)}.slot label:not(.pic)::after{content:'▾ change';display:block;font-size:10px}
 .slot i{font-style:normal;width:48px;height:48px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
@@ -144,7 +145,7 @@ const XS=[['cyCap','Cyrille: rally capacity',300000],['cyDep','Cyrille: deployme
 const Q=[['None','#888',0],['Grey','#9aa0a6',0],['Green','#3fa34d',10],['Blue','#2f7de1',20],['Purple','#8b4bd6',32],['Gold','#d9a514',50],['Red','#d83a34',100]];
 const SLOT=['Goggles','Boots','Gloves','Belt'];
 
-const D={tab:'Setup',gen:19,march:150000,cap:1200000,jm:75000,boosted:false,custom:{},buff:{atk:0,let:0,dep:0,def:0,trap:0,oa:0,ol:0},own:[100000,100000,400000],tier:['T12 FC10','T12 FC10','T12 FC10'],atk:[300,300,300],let:[300,300,300],incl:false,meta:'10/10/80',ratio:[10,10,80],lead:['Jeronimo','Molly','Bahiti'],join:['Jessie','Jasser','Seo-yoon'].concat(Array(11).fill('')).map(h=>[h,5,75000,'']),lx:{dmg:0,atk:0,let:0},t12n:0,t12l:3,gear:{},pets:{},exp:{},xs:{},real:'',realIdx:0,leaders:'Leader 1, 30\nLeader 2, 45\nLeader 3, 60',prep:300,gap:15,slots:6,mine:['Jessie','Jasser','Seo-yoon','Jeronimo','Gwen','Blanchette']};
+const D={tab:'Setup',gen:19,march:150000,cap:1200000,jm:75000,boosted:false,custom:{},buff:{atk:0,let:0,dep:0,def:0,trap:0,oa:0,ol:0},own:[100000,100000,400000],tier:['T12 FC10','T12 FC10','T12 FC10'],atk:[300,300,300],let:[300,300,300],incl:false,meta:'10/10/80',cal:[10,10,80],ratio:[10,10,80],lead:['Jeronimo','Molly','Bahiti'],join:['Jessie','Jasser','Seo-yoon'].concat(Array(11).fill('')).map(h=>[h,5,75000,'']),lx:{dmg:0,atk:0,let:0},t12n:0,t12l:3,gear:{},pets:{},exp:{},xs:{},real:'',realIdx:0,reports:[],meName:'',leaders:'Leader 1, 30\nLeader 2, 45\nLeader 3, 60',prep:300,gap:15,slots:6,mine:['Jessie','Jasser','Seo-yoon','Jeronimo','Gwen','Blanchette']};
 let S=structuredClone(D);
 const KEY='bearSim1';
 const $=(s)=>document.querySelector(s);
@@ -168,9 +169,11 @@ function bonus(){ // non-hero-skill bonuses
  for(let c=0;c<3;c++){
   a[c]=+S.atk[c]+(S.incl?0:ra)+(P.atk||0)+ +U.atk+5*Math.min(5,+U.trap)+ +U.oa+(S.incl?0:pa+ea+x('roAtk'));
   l[c]=+S.let[c]+(S.incl?0:rl)+(P.let||0)+ +U.let+ +U.ol+(S.incl?0:el+x('roLet')+gearPct(c,0)+gearPct(c,1));}
- return{a,l,P,march:Math.round((S.boosted?+S.march:+S.march+(P.march||0)+x('cyDep')+x('roDep'))*(1+U.dep/100)),cap:S.boosted?+S.cap:+S.cap+(P.rally||0)+x('cyCap')+x('roCap'),pts:1+x('cyPts')/100}}
-const CAL={'10/10/80':[1,1,2.83],'20/30/50':[2,3,3.54],'30/30/40':[1.73,1.73,2]};
-function weights(){const B=bonus(),ref=TIER['T12 FC10'],target=CAL[S.meta];
+ return{a,l,P,march:Math.round((D.march+(P.march||0)+x('cyDep')+x('roDep'))*(1+U.dep/100)),cap:D.cap+(P.rally||0)+x('cyCap')+x('roCap'),pts:1+x('cyPts')/100}}
+// each troop weight is the square root of its share, so the best ratio comes out as the chosen one
+const METAS=[['5/5/90','Marksman max'],['5/15/80','Marksman heavy, more Lancers'],['10/10/80','Late game'],['10/20/70','Late-mid game'],['15/15/70','Marksman focus'],['20/20/60','Mid-late game'],['20/30/50','Mid game'],['25/25/50','Half Marksman'],['30/30/40','Early game'],['33/33/34','Even split'],['custom','My own ratio']];
+const calTarget=()=>(S.meta=='custom'?S.cal:S.meta.split('/')).map(v=>Math.sqrt(Math.max(1,+v||0)/10));
+function weights(){const B=bonus(),ref=TIER['T12 FC10'],target=calTarget();
  return[0,1,2].map(c=>{const t=TIER[S.tier[c]][c],k=target[c]/(ref[c][0]*ref[c][1]);
   let w=k*t[0]*t[1]*(1+B.a[c]/100)*(1+B.l[c]/100);
   if(c==2&&S.tier[2].startsWith('T12'))w*=1+Math.min(8,S.t12n)*S.t12l*.005;return w})}
@@ -179,15 +182,15 @@ function buffs(list){ // list of [name,level]; returns per-class multiplier
  return[0,1,2].map(c=>{const s={dmg:+S.lx.dmg,atk:+S.lx.atk,let:+S.lx.let,vuln:0,def:B.P.def||0,norm:0,hp:B.P.hp||0};
   list.forEach(([n,lv])=>{const h=HM[n];if(h&&h.t&&(!ONLY[n]||ONLY[n].includes(c)))s[h.t]+=h.v*lv/5*(n=='Reina'?.5:1)});
   return Object.values(s).reduce((m,v)=>m*(1+v/100),1)})}
-const counted=()=>S.join.map((j,i)=>({n:j[0],l:+j[1],m:+j[2],i})).filter(j=>j.n&&j.m>0).sort((a,b)=>b.l-a.l||a.i-b.i).slice(0,4);
+const counted=()=>S.join.slice(0,4).map((j,i)=>({n:j[0],l:+j[1],m:+j[2],i})).filter(j=>j.n).sort((a,b)=>b.l-a.l||a.i-b.i).slice(0,4);
 const lineup=()=>S.lead.map(n=>[n,5]).concat(counted().map(j=>[j.n,j.l]));
 function dmg(troops,list){const w=weights(),m=buffs(list);return troops.reduce((t,n,c)=>t+w[c]*m[c]*Math.sqrt(Math.max(0,n)),0)/100}
 function fill(total,own){const m=buffs(lineup()),w=weights().map((x,i)=>x*m[i]),at=k=>w.map((x,i)=>Math.min(own[i],k*x*x));
  const sum=a=>a[0]+a[1]+a[2];if(sum(own)<=total)return own.slice();let lo=0,hi=1;while(sum(at(hi))<total&&hi<1e30)hi*=2;
  for(let i=0;i<80;i++){const m=(lo+hi)/2;sum(at(m))<total?lo=m:hi=m}return at(hi)}
-function rallyInfo(){const B=bonus(),want=B.march+S.join.reduce((t,j)=>t+(+j[2]||0),0),total=Math.min(want,B.cap);
+function rallyInfo(){const B=bonus(),total=B.cap;
  const r=S.ratio.map(Number),rs=r[0]+r[1]+r[2]||1,troops=r.map(x=>total*x/rs),me=Math.min(B.march,total);
- const d=dmg(troops,lineup());return{B,total,want,troops,d,me,mine:d*me/(total||1)*B.pts}}
+ const d=dmg(troops,lineup());return{B,total,troops,d,me,mine:d*me/(total||1)*B.pts}}
 function bar(a){const t=a[0]+a[1]+a[2]||1;return`<div class="bar">${a.map((v,i)=>`<i style="width:${v/t*100}%;background:${['#4a6fa5','#2e8b6a','#b4541a'][i]}">${CL[i].slice(0,3)} ${Math.round(v/t*100)}%</i>`).join('')}</div>`}
 
 const card=(t,b)=>`<section class="card"><h2>${t}</h2>${b}</section>`;
@@ -213,39 +216,63 @@ function gearEditor(){if(!openGear)return'<p>Tap a gear piece to set its colour 
  return`<div class="card gear" style="--q:${Q[q][1]}"><b>${CL[c]} ${SLOT[i]}</b> <span class="mut">${i<2?`Lethality +${gearPct(c,i).toFixed(1)}%`:'Troop Health: no bear damage'}</span><div class="grid">${sel(p+'.q','Colour',Q.map((x,j)=>[j,x[0]]),q)}${num(p+'.l','Level (1-100)','max="100"')}${q>=5?num(p+'.m','Mastery (0-20)','max="20"'):''}${i<2?num(p+'.o','Override % (0 = auto)','step="0.1"'):''}</div>${i<2?'<p>Gold and Red follow published tables. Green, Blue and Purple are estimates: use Override for your in-game %.</p>':''}<button data-a="gear" data-n="${openGear}">Done</button></div>`}
 const slots=()=>`<div class="slots">${S.lead.map((n,c)=>{const h=HM[n],img=S.img?.[n];return`<div class="slot" style="--t:${TC[c]}"><label class="pic" title="Add a picture for ${n}"><i aria-hidden="true"${img?` style="background-image:url(${img})"`:''}>${img?'':n[0]}</i><input type="file" accept="image/*" data-img="${n}" aria-label="Add picture for ${n}"></label>${img?`<button class="x" data-a="nopic" data-n="${n}">remove picture</button>`:'<small>+ picture</small>'}<label>${CL[c]}<select data-p="lead.${c}">${H.filter(x=>x.c==c&&(x.g<=S.gen||x.n==n)).sort((a,b)=>b.g-a.g).map(x=>`<option value="${x.n}"${x.n==n?' selected':''}>${x.n}</option>`).join('')}</select></label><small>G${h.g} · ${h.t?TN[h.t]+' +'+h.v+'%':'No bear damage'}</small><div class="gears">${SLOT.map((_,i)=>gearTile(c,i)).join('')}</div></div>`}).join('')}</div>`+gearEditor();
 function addPic(name,file){const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=document.createElement('canvas'),m=Math.min(im.width,im.height);k.width=k.height=128;k.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);(S.img??={})[name]=k.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);save();paint()};im.onerror=()=>URL.revokeObjectURL(url);im.src=url}
-const counts=()=>{const r=rallyInfo();return r.troops.map(v=>fmt(v)+' troops')};
-const troopRows=()=>{const n=counts();return CL.map((c,i)=>`<div class="troop"><div class="row"><span><b style="color:${TC[i]}">${c}</b><br><span class="mut" id="tc${i}">${n[i]}</span></span><span class="row" style="flex-wrap:nowrap"><button data-a="step" data-c="${i}" data-n="-1" aria-label="${c} down 1%">−</button><input type="number" min="0" max="100" data-p="ratio.${i}" value="${S.ratio[i]}" aria-label="${c} %">%<button data-a="step" data-c="${i}" data-n="1" aria-label="${c} up 1%">+</button></span></div><input type="range" min="0" max="100" data-r="${i}" value="${S.ratio[i]}" aria-label="${c} ratio" style="padding:0;accent-color:${TC[i]}"></div>`).join('')};
+const troopRows=()=>{return CL.map((c,i)=>`<div class="troop"><div class="row"><span><b style="color:${TC[i]}">${c}</b></span><span class="row" style="flex-wrap:nowrap"><button data-a="step" data-c="${i}" data-n="-1" aria-label="${c} down 1%">−</button><input type="number" min="0" max="100" data-p="ratio.${i}" value="${S.ratio[i]}" aria-label="${c} %">%<button data-a="step" data-c="${i}" data-n="1" aria-label="${c} up 1%">+</button></span></div><input type="range" min="0" max="100" data-r="${i}" value="${S.ratio[i]}" aria-label="${c} ratio" style="padding:0;accent-color:${TC[i]}"></div>`).join('')};
 function setRatio(k,v){const o=[0,1,2].filter(x=>x!=k),sum=+S.ratio[o[0]]+ +S.ratio[o[1]];v=Math.min(100,Math.max(0,v));
  const first=Math.round((100-v)*(sum?S.ratio[o[0]]/sum:.5));S.ratio[k]=v;S.ratio[o[0]]=first;S.ratio[o[1]]=100-v-first}
+let scanMsg='';
+const OCR='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+// reads the game's "Damage Point Details" list: a name line, then "Damage Points: n"
+function parseReport(text){const out=[],lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
+ lines.forEach((ln,i)=>{const m=/points?\s*[:;]?\s*(\d[\d,. ]{4,})/i.exec(ln);if(!m)return;
+  const name=(lines[i-1]||'').replace(/^[^\p{L}\p{N}\[]+/u,'').replace(/[^\p{L}\p{N}\])]+$/u,'');
+  out.push([/points?\s*[:;]?\s*\d/i.test(name)||!name?'Player '+(out.length+1):name,+m[1].replace(/\D/g,'')])});
+ return out}
+// screenshots can overlap when scrolling, so the same player is only counted once
+function mergePlayers(a,b){b.forEach(p=>{if(!a.some(q=>q[1]==p[1]&&q[0].toLowerCase()==p[0].toLowerCase()))a.push(p)});return a.sort((x,y)=>y[1]-x[1])}
+const loadOCR=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src=OCR;e.onload=ok;e.onerror=()=>{e.remove();no(Error('load'))};document.head.appendChild(e)});
+// enlarge, then turn into black text on white; 'names' trims off the rank badges and avatars
+const prep=(file,names)=>new Promise((ok,no)=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=1600/im.width,c=document.createElement('canvas'),x0=names?.36:0,w=names?.59:1;c.width=Math.round(1600*w);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.drawImage(im,im.width*x0,0,im.width*w,im.height,0,0,c.width,c.height);
+ const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){const v=.299*p[i]+.587*p[i+1]+.114*p[i+2]>165?255:0;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0);URL.revokeObjectURL(url);ok(c)};im.onerror=no;im.src=url});
+async function scan(files,n){const say=m=>{scanMsg=m;paint()};
+ try{say('Loading the reader (needs internet the first time)…');await loadOCR();const w=await Tesseract.createWorker('eng');await w.setParameters?.({tessedit_pageseg_mode:'6'});let list=[];
+  for(let i=0;i<files.length;i++){say(`Reading screenshot ${i+1} of ${files.length}…`);let found=parseReport((await w.recognize(await prep(files[i],true))).data.text);
+   if(!found.length)found=parseReport((await w.recognize(await prep(files[i]))).data.text);list=mergePlayers(list,found)}
+  await w.terminate();if(list.length){S.reports[n]={list,who:0};save()}
+  say(list.length?`Rally ${n+1}: read ${list.length} players. Check the names and numbers.`:'No damage points found. Use a clear screenshot of Damage Point Details.')}
+ catch(e){say('The scanner could not run here. Check your internet or try the GitHub version of the app.')}}
+const pkey=n=>String(n).toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function applyScan(i){const R=S.reports[i],p=R?.list[+R.who||0];if(!p||!(+p[1]))return;const r=rallyInfo();S.realIdx=r.d;S.real=Math.round(p[1]*r.d/r.mine);scanMsg=`Matched to rally ${i+1}, led by ${esc(p[0])}.`}
+function scanBox(){const R=S.reports,all={};
+ R.forEach(x=>x.list.forEach(([n,d])=>{const k=pkey(n),o=all[k]??={n,d:0,c:0};o.d+=+d||0;o.c++}));
+ const rank=Object.entries(all).sort((a,b)=>b[1].d-a[1].d),me=all[S.meName],total=x=>x.list.reduce((t,p)=>t+(+p[1]||0),0),file=(i,l)=>`<label>${l}<input type="file" accept="image/*" multiple data-scan="${i}"></label>`;
+ let h=`<p>Add one report per rally from Damage Point Details. If one rally needs scrolling, select all its screenshots together. They are read on your phone.</p><p><b>${scanMsg}</b></p>`;
+ if(rank.length)h+=sel('meName','Which player are you?',[['','Pick your name']].concat(rank.map(([k,o])=>[k,esc(o.n)])),S.meName)+(me?`<p>Your damage across ${me.c} rall${me.c>1?'ies':'y'}</p><div class="big">${fmt(me.d)}</div>`:'')+`<table><tr><th>Rally</th><th>Total</th><th>Yours</th></tr>${R.map((x,i)=>{const mine=x.list.filter(p=>pkey(p[0])==S.meName).reduce((t,p)=>t+(+p[1]||0),0);return`<tr><td>${i+1}</td><td>${fmt(total(x))}</td><td>${mine?fmt(mine):'–'}</td></tr>`}).join('')}</table><p><b>All rallies: ${fmt(R.reduce((t,x)=>t+total(x),0))}</b></p>`;
+ h+=R.map((x,i)=>`<details class="card"><summary>Rally ${i+1}: ${x.list.length} players</summary><table><tr><th>Player</th><th>Damage points</th></tr>${x.list.map((p,j)=>`<tr><td><input data-p="reports.${i}.list.${j}.0" value="${esc(p[0])}" aria-label="Name"></td><td><input type="number" data-p="reports.${i}.list.${j}.1" value="${p[1]}" aria-label="Damage"></td></tr>`).join('')}</table>${sel(`reports.${i}.who`,'Who led this rally?',x.list.map((p,j)=>[j,esc(p[0])]),x.who||0)}<p>Set heroes, troops, ratio and joiners as they were, then match.</p><p class="row"><button class="go" data-a="apply" data-n="${i}">Match app to this rally</button><button data-a="drop" data-n="${i}">Remove</button></p>${file(i,'Replace screenshots')}</details>`).join('');
+ h+=file(R.length,`Add report for rally ${R.length+1}`);
+ if(rank.length)h+=`<details class="card"><summary>Alliance totals</summary><table><tr><th>Player</th><th>Rallies</th><th>Damage</th></tr>${rank.map(([k,o])=>`<tr><td>${esc(o.n)}</td><td>${o.c}</td><td>${fmt(o.d)}</td></tr>`).join('')}</table></details>`;
+ return h}
 let was=null;
 function joinTest(){const used=counted().map(j=>j.i),d=rallyInfo().d,g=was?(d/was-1)*100:0;
- return`<h2 style="margin-top:14px">Joiner heroes</h2>${[0,1,2,3].map(i=>{const j=S.join[i];return`<div class="jrow"><label>Joiner ${i+1}${j[0]?used.includes(i)?' · counts':' · not counted':''}${sel(`join.${i}.0`,'',heroOpts(null,'No hero'),j[0])}</label><label>Skill${sel(`join.${i}.1`,'',[1,2,3,4,5],j[1])}</label></div>${j[0]?`<p>${HM[j[0]].t?TN[HM[j[0]].t]+' +'+(HM[j[0]].v*j[1]/5)+'%':'No bear damage'}</p>`:''}`}).join('')}${was?`<p><b>Last joiner change: ${g>=0?'+':''}${g.toFixed(1)}% rally damage</b></p>`:''}`}
-const rallyScreen=()=>card('Start rally',slots()+troopRows()+`<p><button class="go" data-a="use" style="width:100%">Use best ratio</button></p>${joinTest()}<div id="live">${liveHTML()}</div><button data-a="tab" data-n="Joiners">All players and best joiners</button>`);
+ return`<h2 style="margin-top:14px">Joiner heroes</h2>${[0,1,2,3].map(i=>{const j=S.join[i];return`<div class="jrow"><label>Joiner ${i+1}${j[0]?used.includes(i)?' · counts':' · not counted':''}${sel(`join.${i}.0`,'',heroOpts(null,'No hero'),j[0])}</label><label>Skill${sel(`join.${i}.1`,'',[1,2,3,4,5],j[1])}</label></div>${j[0]?`<p>${HM[j[0]].t?TN[HM[j[0]].t]+' +'+(HM[j[0]].v*j[1]/5)+'%':'No bear damage'}</p>`:''}`}).join('')}<p><button data-a="best">Pick best joiners</button></p>${was?`<p><b>Last joiner change: ${g>=0?'+':''}${g.toFixed(1)}% rally damage</b></p>`:''}`}
+const rallyScreen=()=>card('Start rally',slots()+troopRows()+`<p><button class="go" data-a="use" style="width:100%">Use best ratio</button></p>${joinTest()}<div id="live">${liveHTML()}</div>`);
 const heroList=()=>'<section class="card"><h2>All '+H.length+' heroes and their effects</h2><p>First expedition skill at level 5. This is the only skill a joiner adds.</p><table><tr><th>Gen</th><th>Hero</th><th>Bear effect</th></tr>'+[...H].sort((a,b)=>a.g-b.g).map(h=>`<tr><td>${h.g}</td><td>${h.n}<br><span class="mut">${CL[h.c]} · ${tag(h.n)}</span></td><td>${h.t?TN[h.t]+' +'+h.v+'%':'None'}<br><span class="mut">${h.note}</span></td></tr>`).join('')+'</table></section>';
 const VIEW={
-Setup(){const B=bonus();return fold('Your deployment and rally cap',`<div class="grid">${sel('gen','Highest hero generation',[...Array(19)].map((_,i)=>[i+1,'Gen '+(i+1)]))}${num('march','Your troop deployment')}${num('cap','Your rally cap')}</div><p><label class="row"><input type="checkbox" style="width:auto" data-p="boosted"${S.boosted?' checked':''}> These numbers already include pet and expert boosts</label></p><p><b>Total deployment ${fmt(B.march)} · Total rally cap ${fmt(B.cap)}</b></p>`)
-+fold('Troops',`<div class="grid">${[0,1,2].map(c=>sel('tier.'+c,CL[c]+' tier',Object.keys(TIER))+num('own.'+c,CL[c]+' owned')+num('atk.'+c,CL[c]+' Attack %')+num('let.'+c,CL[c]+' Lethality %')).join('')}</div>
+Setup(){const B=bonus();return fold('Server generation',sel('gen','Highest hero generation',[...Array(19)].map((_,i)=>[i+1,'Gen '+(i+1)])))
++fold('Troops',`<div class="grid">${[0,1,2].map(c=>sel('tier.'+c,CL[c]+' tier',Object.keys(TIER))+num('atk.'+c,CL[c]+' Attack %')+num('let.'+c,CL[c]+' Lethality %')).join('')}</div>
 <p><label class="row"><input type="checkbox" style="width:auto" data-p="incl"${S.incl?' checked':''}> My Attack and Lethality % already include gear, experts and pet passives (don't add them again)</label></p>
 <div class="grid">${num('t12n','Rally members with T12 Marksman skill (0-8)','max="8"')}${sel('t12l','T12 skill level',[1,2,3])}</div><p>T12 Infantry skill is defensive, so it adds no bear damage.</p>`)
 +fold('Pets',PETS.map(([n,r,k,max,desc])=>{const l=petLvl(n,r),v=skillVal(n,l),top=Math.min(5,Math.floor(l/10)),st=petStage(n,r);return`<div class="card gear" style="--q:${Q[st][1]}"><b>${n}</b> <span class="mut">${desc}</span><div class="grid">${num(`pets.${n}.lvl`,`Pet level (0-${PLV[r]}, 0 = none)`,`max="${PLV[r]}"`)}${top?sel(`pets.${n}.st`,'Refinement stage',STG.slice(0,top+1).map((t,i)=>[i,t]),st):''}${st?num(`pets.${n}.ra`,'Refinement Attack %','step="0.01"')+num(`pets.${n}.rl`,'Refinement Lethality %','step="0.01"'):''}</div>${k?`<label class="row"><input type="checkbox" style="width:auto" data-p="pets.${n}.on"${S.pets[n]?.on?' checked':''}> Use active skill: ${v<100?v+'%':fmt(v)}</label>`:''}<p>Passive Attack +${passive(r,l).toFixed(2)}%</p></div>`}).join('')+`<p>Set each pet as it is in your game. Skill and passive Attack follow its level. Stages open at level 10 (Grey), 20 (Green), 30 (Blue), 40 (Purple) and 50 (Gold). Refinement rolls are random, so type your own percentages; the colour alone does not change the score.</p>`)+fold('Experts',`<div class="grid">${EXP.map(([n,a,l])=>num('exp.'+n,`${n} affinity (0-100): ${a?'Attack '+a+'%':l?'Lethality '+l+'%':'no damage bonus'}`,'max="100"')).join('')}${XS.map(([k,l,m])=>num('xs.'+k,`${l} (max ${fmt(m)})`)).join('')}</div><p>Affinity bonuses are scaled evenly up to the listed maximum. Enter the skill values you see in game.</p>`)},
-'Heroes & Damage'(){return fold('Match to real damage',`<p>To turn points into damage: set up a rally you have run, enter its real damage from the report, then press Match.</p><div class="grid">${num('real','Real rally damage')}<label>&nbsp;<button data-a="cal">Match</button></label></div>`)
+'Heroes & Damage'(){return fold('Scan a bear report',scanBox())+fold('Match to real damage',`<p>To turn points into damage: set up a rally you have run, enter its real damage from the report, then press Match.</p><div class="grid">${num('real','Real rally damage')}<label>&nbsp;<button data-a="cal">Match</button></label></div>`)
 +fold('Leader extra skills',`<p>Only first skills are built in. Add the leader's other skills and exclusive gear here:</p><div class="grid">${num('lx.dmg','Extra Damage %')}${num('lx.atk','Extra Attack %')}${num('lx.let','Extra Lethality %')}</div>`)},
 
 Buffs(){const B=bonus(),o=[[0,'Off'],[10,'10%'],[20,'20%']],v={...D.buff,...S.buff};
  return fold('City buffs',`<div class="grid">${sel('buff.atk','Troops Attack',o,v.atk)}${sel('buff.let','Troops Lethality',o,v.let)}${sel('buff.dep','Deployment Capacity',o,v.dep)}${sel('buff.def','Enemy Defence down',o,v.def)}</div><p>Turn these on only if your stats and deployment numbers were read without them. Troops Defence, Troops Health and Enemy Attack buffs are left out because they add no bear damage.</p>`)
  +fold('Alliance and other buffs',`<div class="grid">${sel('buff.trap','Bear Trap enhancement',[0,1,2,3,4,5].map(n=>[n,n?`Level ${n}: +${n*5}% Attack`:'Off']),v.trap)}${num('buff.oa','Other Attack % (facilities, positions)')}${num('buff.ol','Other Lethality %')}</div>`)
- +fold('Totals now',`<p><b>Your deployment ${fmt(B.march)}</b></p><table><tr><th>Troops</th><th>Attack</th><th>Lethality</th></tr>${CL.map((c,i)=>`<tr><td>${c}</td><td>${B.a[i].toFixed(1)}%</td><td>${B.l[i].toFixed(1)}%</td></tr>`).join('')}</table>`)},
-Joiners(){const r=rallyInfo(),B=r.B,lead=S.lead.map(n=>[n,5]),base=dmg(r.troops,lead),used=counted().map(j=>j.i);
- const rank=H.filter(h=>h.t&&h.g<=S.gen).map(h=>({h,p:(dmg(r.troops,lead.concat([[h.n,5]]))/base-1)*100})).filter(x=>x.p>0).sort((a,b)=>b.p-a.p);
- return card('Best 4 joiners for your rally',`<p>Worked out together, for your leader heroes, ratio and server generation.</p><ol>${best4().map(n=>`<li><b>${n}</b> <span class="mut">${TN[HM[n].t]}</span></li>`).join('')}</ol><button class="go" data-a="best">Put these in the rally</button>`)
- +card('Rally cap',`<div class="big">${fmt(r.total)} / ${fmt(B.cap)}</div><p>${r.want>B.cap?`Over the cap by ${fmt(r.want-B.cap)} troops.`:`Room for ${fmt(B.cap-r.want)} more troops.`} Your deployment as leader: ${fmt(B.march)}.</p>`)
- +fold('Players in the rally',S.join.map((j,i)=>`<div class="card"><b>Joiner ${i+1}</b> <span class="mut">${used.includes(i)?'skill counts':j[0]?'skill does not count':''}</span><div class="grid"><label>Player name<input data-p="join.${i}.3" value="${esc(j[3]||'')}"></label>${num(`join.${i}.2`,'Troop deployment (0 = not in)')}${sel(`join.${i}.0`,'First hero',heroOpts(null,'No hero'))}${sel(`join.${i}.1`,'Skill level',[1,2,3,4,5])}</div></div>`).join('')+'<p>The 4 highest skill levels count, even if the skill adds nothing against the bear. Ties go to whoever is listed first.</p>')
- +fold('Every bear joiner, ranked','<p>Gain from adding that one hero to your leader heroes, at skill level 5.</p><table><tr><th>Hero</th><th>Effect</th><th>Gain</th></tr>'+rank.map(x=>`<tr><td>G${x.h.g} ${x.h.n}</td><td>${TN[x.h.t]} <span class="mut">${x.h.note}</span></td><td>+${x.p.toFixed(1)}%</td></tr>`).join('')+'</table>')},
-Ratio(){const B=bonus(),r=rallyInfo(),best=fill(r.total,[1e12,1e12,1e12]),mine=fill(B.march,S.own.map(Number)),
+ +fold('Totals now',`<table><tr><th>Troops</th><th>Attack</th><th>Lethality</th></tr>${CL.map((c,i)=>`<tr><td>${c}</td><td>${B.a[i].toFixed(1)}%</td><td>${B.l[i].toFixed(1)}%</td></tr>`).join('')}</table>`)},
+Ratio(){const B=bonus(),r=rallyInfo(),best=fill(r.total,[1e12,1e12,1e12]),
  d=x=>dmg(x,lineup()),cur=r.d;
-return card('Calibration',sel('meta','Base the maths on the community ratio for',[['10/10/80','Late game: 10/10/80'],['20/30/50','Mid: 20/30/50'],['30/30/40','Early: 30/30/40']])+'<p>The optimiser starts from this ratio and shifts with your tiers, stats and heroes.</p>')
+return card('Calibration',sel('meta','Base the maths on this ratio',METAS.map(([v,l])=>[v,v=='custom'?l:`${l}: ${v}`]))+(S.meta=='custom'?`<div class="grid">${CL.map((c,i)=>num('cal.'+i,c+' %','max="100"')).join('')}</div>`:'')+'<p>The optimiser starts from this ratio and shifts with your tiers, stats and heroes.</p>')
 +card('Best rally ratio',bar(best)+`<p>${((d(best)/cur-1)*100).toFixed(1)}% against your current ${S.ratio.join('/')}.</p><button class="go" data-a="use">Use this ratio</button>`)
-+card('Your march from troops you own',bar(mine)+`<table>${mine.map((v,i)=>`<tr><td>${CL[i]}</td><td>${fmt(v)}</td></tr>`).join('')}</table>`)
 +card('Compare common ratios',`<table><tr><th>Ratio</th><th>Points</th></tr>${[[10,10,80],[5,5,90],[10,20,70],[20,30,50],[30,30,40],S.ratio.map(Number)].map(x=>{const s=x[0]+x[1]+x[2]||1;return`<tr><td>${x.join('/')}</td><td>${fmt(d(x.map(v=>r.total*v/s)))}</td></tr>`}).join('')}</table>`)},
 Timing(){const P=bonus().P,sp=1+(P.speed||0)/100,prep=+S.prep;
  const L=S.leaders.split('\n').map(l=>l.split(',')).filter(a=>a[0].trim()).map((a,i)=>({n:a[0].trim(),m:Math.max(1,(+a[1]||30)/sp),s:i*S.gap}));
@@ -263,10 +290,8 @@ function best4(all=H.filter(h=>h.t&&h.g<=S.gen),names=S.lead){const t=rallyInfo(
  for(let i=0;i<4;i++){const score=h=>dmg(t,lead.concat(pick.map(n=>[n,5]),[[h.n,5]]));pick.push(all.reduce((x,y)=>score(y)>score(x)?y:x).n)}return pick}
 function liveHTML(){const r=rallyInfo(),d=x=>{const t=x[0]+x[1]+x[2]||1;return dmg(x.map(v=>r.total*v/t),lineup())},raw=S.ratio.map(Number),sum=raw[0]+raw[1]+raw[2]||1,cur=raw.map(v=>v*100/sum),now=d(cur),best=d(fill(r.total,[1e12,1e12,1e12]));
  let tip=null;for(let f=0;f<3;f++)for(let t=0;t<3;t++){const n=Math.min(5,Math.round(cur[f]));if(f==t||!n)continue;const x=cur.slice();x[f]-=n;x[t]+=n;const g=(d(x)/now-1)*100;if(!tip||g>tip.g)tip={f,t,n,g}}
- const need=cur.map(v=>Math.round(r.me*v/100)),short=need.map((v,i)=>v>+S.own[i]?`${CL[i]} by ${fmt(v-S.own[i])}`:'').filter(Boolean);
  return`${Math.round(sum)!=100?`<p>Your numbers add to ${fmt(sum)}%, so they are scaled to 100%.</p>`:''}${bar(cur)}<div class="big">${fmt(S.real>0&&S.realIdx>0?now*S.real/S.realIdx:now)} ${S.real>0&&S.realIdx>0?'damage':'points'}</div><p>${(now/best*100).toFixed(1)}% of the best ratio.</p>
- <p><b>${tip&&tip.g>.05?`Add ${CL[tip.t]}: move ${tip.n}% from ${CL[tip.f]} for +${tip.g.toFixed(1)}%.`:'This is at or very near the best ratio.'}</b></p>
- <table><tr><th>Your march</th><th>Send</th></tr>${need.map((v,i)=>`<tr><td>${CL[i]} (${S.tier[i]})</td><td>${fmt(v)}</td></tr>`).join('')}</table>${short.length?`<p>You are short of ${short.join(', ')}.</p>`:''}`}
+ <p><b>${tip&&tip.g>.05?`Add ${CL[tip.t]}: move ${tip.n}% from ${CL[tip.f]} for +${tip.g.toFixed(1)}%.`:'This is at or very near the best ratio.'}</b></p>`}
 let plan='',G=null,timer=null;
 const rnd=a=>a[Math.random()*a.length|0];
 function newRally(by,own){const pool=H.filter(h=>h.t&&h.g<=S.gen);return{id:G.id++,by,launch:G.t+(+S.prep),m:20+Math.random()*40|0,j:own?[]:[...Array(Math.random()*4|0)].map(()=>[rnd(pool).n,5]),in:null,own}}
@@ -284,8 +309,10 @@ function gameHTML(){if(!G)return card('Practice hunt',`<p>A 30 minute hunt playe
  if(G.end)return card('Hunt over',`<div class="big">${fmt(G.score)}</div><p>${G.hits} rally hits.</p><button class="go" data-a="start">Play again</button>`);
  return card(`⏱ ${c} left · ${fmt(G.score)} points`,`<p>Free marches: ${free}. Choose a hero, then join.</p><div class="row">${['',...S.mine].map(n=>`<button data-a="pick" data-n="${n}" class="${G.pick==n?'on':''}" ${n&&used.includes(n)?'disabled':''}>${n?n+(HM[n].t?' · '+TN[HM[n].t]:''):'Troops only'}</button>`).join('')}</div>
 <p><button data-a="own" ${!free||busy.some(r=>r.own)?'disabled':''}>Launch my own rally</button></p>`)+G.r.map(r=>card(`${r.by} ${G.t<r.launch?'· marches in '+(r.launch-G.t)+'s':'· on the way'}`,`<p>Skills ${Math.min(4,r.j.length)}/4: ${r.j.slice(0,4).map(j=>j[0]+' ('+TN[HM[j[0]].t]+')').join(', ')||'none'}</p>${r.in!==null?'<b>You are in</b>':G.t<r.launch?`<button class="go" data-a="join" data-n="${r.id}" ${free?'':'disabled'}>Join</button>`:'<span class="mut">Missed</span>'}`)).join('')}
-const TABS=['My Rally','Joiners','Ratio','Timing','Practice','Rules'];
+const TABS=['My Rally','Ratio','Timing','Practice','Rules'];
 const heroPage=()=>location.hash=='#heroes';
+const OWN=['Timing','Practice','Rules'];
+const ownPage=()=>OWN.find(t=>location.hash=='#'+t.toLowerCase());
 addEventListener('hashchange',()=>{paint();scrollTo(0,0)});
 const sid=t=>'s-'+t.split(' ')[0];
 VIEW['My Rally']=()=>rallyScreen()+VIEW['Heroes & Damage']()+VIEW.Setup()+VIEW.Buffs();
@@ -301,26 +328,30 @@ function morph(a,b){const A=[...a.childNodes],B=[...b.childNodes];
   if(o.nodeName=='SELECT'){const x=[...o.options].find(x=>x.hasAttribute('selected'))||o.options[0];if(x)o.value=x.value}});
  A.slice(B.length).forEach(x=>x.remove())}
 let page;
-function show(html){const app=$('#app'),t=document.createElement('template'),now=heroPage();t.innerHTML=html;if(page!==now){app.innerHTML='';page=now}morph(app,t.content)}
+function show(html){const app=$('#app'),t=document.createElement('template'),now=location.hash;t.innerHTML=html;if(page!==now){app.innerHTML='';page=now}morph(app,t.content)}
 function paint(){const x=$('#nav').scrollLeft;
- $('#nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-n="${t}">${t}</button>`).join('')+`<button data-a="heroes" class="${heroPage()?'on':''}">All Heroes</button>`;
+ $('#nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-n="${t}" class="${ownPage()==t?'on':''}">${t}</button>`).join('')+`<button data-a="heroes" class="${heroPage()?'on':''}">All Heroes</button>`;
  if(heroPage()){show(`<p><button data-a="tab" data-n="My Rally">← Back to my rally</button></p>`+lineups()+heroList());$('#nav').scrollLeft=x;return}
- show(TABS.map(t=>`<div id="${sid(t)}" style="scroll-margin-top:56px"><h1>${t}</h1>${VIEW[t]()}</div>`).join('')+'<div class="card" id="dock" style="position:sticky;bottom:0;margin:0;z-index:2"></div>');
+ const own=ownPage(),back=`<p><button data-a="tab" data-n="My Rally">← Back to my rally</button></p>`;
+ if(own){show(back+`<h1>${own}</h1>`+VIEW[own]());$('#nav').scrollLeft=x;return}
+ show(TABS.filter(t=>!OWN.includes(t)).map(t=>`<div id="${sid(t)}" style="scroll-margin-top:56px"><h1>${t}</h1>${VIEW[t]()}</div>`).join('')+'<div class="card" id="dock" style="position:sticky;bottom:0;margin:0;z-index:2"></div>');
  dock();$('#nav').scrollLeft=x}
 function dock(){if(!$('#dock'))return;const r=rallyInfo(),k=S.real>0&&S.realIdx>0?S.real/S.realIdx:0;$('#dock').innerHTML=`<b>Rally: ${fmt(k?r.d*k:r.d)} ${k?'damage':'points'} · Your share: ${fmt(k?r.mine*k:r.mine)}</b>`}
 document.addEventListener('input',e=>{const i=e.target.dataset.r;if(i===undefined)return;setRatio(+i,+e.target.value);
- const n=counts();[0,1,2].forEach(x=>{$(`[data-p="ratio.${x}"]`).value=S.ratio[x];$('#tc'+x).textContent=n[x];if(x!=+i)$(`[data-r="${x}"]`).value=S.ratio[x]});$('#live').innerHTML=liveHTML();dock();save()});
-document.addEventListener('change',e=>{const who=e.target.dataset.img;if(who){const f=e.target.files[0];e.target.value='';if(f)addPic(who,f);return}const p=e.target.dataset.p;if(!p){if(e.target.dataset.r!==undefined)paint();return}let v=e.target.type=='checkbox'?e.target.checked:e.target.value;
- if(/\.st$/.test(p))v=+v;if(e.target.type=='number')v=Math.max(0,+v||0);const jm=/^join\.(\d+)\.[01]$/.exec(p);if(jm){was=rallyInfo().d;const j=S.join[+jm[1]];if(!+j[2])j[2]=S.jm}if(/^ratio\./.test(p)){setRatio(+p.slice(6),v);save();paint();return}if(['hg','gen','slots','prep','t12l','buff.atk','buff.let','buff.dep','buff.def','buff.trap'].includes(p))v=+v;set(p,v);save();paint()});
+ [0,1,2].forEach(x=>{$(`[data-p="ratio.${x}"]`).value=S.ratio[x];if(x!=+i)$(`[data-r="${x}"]`).value=S.ratio[x]});$('#live').innerHTML=liveHTML();dock();save()});
+document.addEventListener('change',e=>{if(e.target.dataset.scan){const f=[...e.target.files],n=Math.min(+e.target.dataset.scan,S.reports.length);e.target.value='';if(f.length)scan(f,n);return}const who=e.target.dataset.img;if(who){const f=e.target.files[0];e.target.value='';if(f)addPic(who,f);return}const p=e.target.dataset.p;if(!p){if(e.target.dataset.r!==undefined)paint();return}let v=e.target.type=='checkbox'?e.target.checked:e.target.value;
+ if(/\.st$/.test(p))v=+v;if(e.target.type=='number')v=Math.max(0,+v||0);if(/^join\.\d+\.[01]$/.test(p))was=rallyInfo().d;if(/\.who$/.test(p))v=+v;if(/^ratio\./.test(p)){setRatio(+p.slice(6),v);save();paint();return}if(['hg','gen','slots','prep','t12l','buff.atk','buff.let','buff.dep','buff.def','buff.trap'].includes(p))v=+v;set(p,v);save();paint()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,n=b.dataset.n;
  if(a=='reset'){delete S.custom[`g${+(S.hg||S.gen)}_${n}`];save();paint();return}
  if(a=='lu'){const g=+(S.hg||S.gen),c=chosen(g,+n);S.lead=c.lead;S.gen=g;S.join.forEach((j,k)=>{j[0]=c.join[k]||'';if(k<4&&j[0]){j[1]=5;if(!+j[2])j[2]=S.jm}});save();history.replaceState(null,'',location.pathname+location.search);paint();document.getElementById(sid('My Rally')).scrollIntoView();return}
  if(a=='heroes'){location.hash='heroes';return}
- if(a=='tab'){if(heroPage()){history.replaceState(null,'',location.pathname+location.search);paint()}document.getElementById(sid(n))?.scrollIntoView();return}
+ if(a=='tab'){if(OWN.includes(n)){location.hash=n.toLowerCase();return}if(heroPage()||ownPage()){history.replaceState(null,'',location.pathname+location.search);paint()}document.getElementById(sid(n))?.scrollIntoView();return}
  if(a=='gear'){openGear=openGear==n?null:n;paint();return}
+ if(a=='apply')applyScan(+n);
+ if(a=='drop'){S.reports.splice(+n,1);scanMsg=''}
  if(a=='nopic')delete S.img[n];
  if(a=='step')setRatio(+b.dataset.c,+S.ratio[+b.dataset.c]+ +n);
- if(a=='best'){const p=best4();S.join.forEach((j,i)=>{j[0]=p[i]||'';if(i<4){j[1]=5;if(!+j[2])j[2]=S.jm}})}
+ if(a=='best'){was=rallyInfo().d;const p=best4();S.join.forEach((j,i)=>{j[0]=p[i]||'';if(i<4){j[1]=5;if(!+j[2])j[2]=S.jm}})}
  if(a=='cal')S.realIdx=rallyInfo().d;
  if(a=='use'){const best=fill(rallyInfo().total,[1e12,1e12,1e12]),t=best[0]+best[1]+best[2],r=best.map(v=>Math.round(v/t*100));r[2]=100-r[0]-r[1];S.ratio=r}
  if(a=='copy'){const fail=()=>{b.insertAdjacentHTML('afterend',`<textarea rows="8" readonly>${esc(plan)}</textarea>`)};navigator.clipboard?navigator.clipboard.writeText(plan).then(()=>b.textContent='Copied',fail):fail();return}
