@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bear Rally Sim</title>
+<meta name="claude:search" content="Unofficial Whiteout Survival Bear Hunt simulator for alliances. Set troops up to T12, heroes, coloured hero gear, pets and experts, then estimate rally damage, find a troop ratio, plan rally timing or play a practice hunt.">
+<style>
+:root{--bg:#0b1626;--card:#152439;--ink:#e8eef6;--mut:#a3b5cc;--line:#2d4361;--acc:#f0974f;--on:#14100c;color-scheme:dark;--scene:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20220%22%20preserveAspectRatio%3D%22xMidYMax%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23071326%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231d4a6e%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22400%22%20height%3D%22220%22%20fill%3D%22url%28%23s%29%22/%3E%3Cpath%20d%3D%22M0%2060C80%2020%20140%2080%20220%2045S340%2020%20400%2050V75C330%2045%20290%2075%20220%2068S80%2055%200%2090Z%22%20fill%3D%22%2346e0b0%22%20opacity%3D%22.18%22/%3E%3Ccircle%20cx%3D%22121%22%20cy%3D%2275%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2247%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22242%22%20cy%3D%2280%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2277%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%2233%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22119%22%20cy%3D%2224%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%2269%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22243%22%20cy%3D%2250%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%2229%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%2266%22%20r%3D%221%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22379%22%20cy%3D%221%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22397%22%20cy%3D%228%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22388%22%20cy%3D%2275%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22154%22%20cy%3D%2299%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22137%22%20cy%3D%2260%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22368%22%20cy%3D%2249%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22218%22%20cy%3D%2250%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22295%22%20cy%3D%2256%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22187%22%20cy%3D%2212%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%2263%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22132%22%20cy%3D%2286%22%20r%3D%221%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22398%22%20cy%3D%2280%22%20r%3D%221%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22215%22%20cy%3D%2264%22%20r%3D%221%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22293%22%20cy%3D%2244%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22299%22%20cy%3D%2252%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2243%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%22109%22%20r%3D%221%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22310%22%20cy%3D%2285%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2283%22%20cy%3D%2289%22%20r%3D%221%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22277%22%20cy%3D%2273%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%2291%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%2281%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%2236%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2261%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22247%22%20cy%3D%2211%22%20r%3D%221%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2252%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2237%22%20r%3D%221%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22393%22%20cy%3D%2253%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2277%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22389%22%20cy%3D%225%22%20r%3D%221%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22367%22%20cy%3D%2275%22%20r%3D%221%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2235%22%20r%3D%221.4%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%224%22%20r%3D%221%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%223%22%20cy%3D%229%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22307%22%20cy%3D%2268%22%20r%3D%220.7%22%20fill%3D%22%23dff1ff%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%2246%22%20r%3D%2220%22%20fill%3D%22%23ff7a45%22/%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%2246%22%20r%3D%2234%22%20fill%3D%22%23ff5a2a%22%20opacity%3D%22.18%22/%3E%3Cpath%20d%3D%22M0%20185L70%20100L112%20150L185%2070L262%20155L320%20105L400%20180V220H0Z%22%20fill%3D%22%232c5578%22/%3E%3Cpath%20d%3D%22M0%20196Q100%20186%20200%20197T400%20192V220H0Z%22%20fill%3D%22%23cfe6f5%22/%3E%3Cg%3E%3Cpath%20d%3D%22M200%2066C178%2066%20160%2072%20150%2084C136%2070%20114%2072%20110%2090C106%20106%20114%20118%20126%20122L112%20138L130%20140L108%20164L134%20162L122%20188L150%20182L146%20204L174%20196L200%20214Z%22%20fill%3D%22%233a2115%22%20stroke%3D%22%23e0662a%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M132%2088C124%2086%20118%2094%20121%20104C123%20110%20129%20113%20134%20112C136%20102%20140%2096%20146%2092C142%2089%20137%2088%20132%2088Z%22%20fill%3D%22%23160b07%22/%3E%3Cpath%20d%3D%22M200%2096L188%20104L150%2098L168%20118L186%20124L200%20118Z%22%20fill%3D%22%23241209%22/%3E%3Cpath%20d%3D%22M157%20108L184%20118C180%20126%20166%20125%20157%20108Z%22%20fill%3D%22%23ff3b1f%22/%3E%3Ccircle%20cx%3D%22173%22%20cy%3D%22117%22%20r%3D%222.4%22%20fill%3D%22%23ffe28a%22/%3E%3Cpath%20d%3D%22M200%20120L182%20126L168%20146L172%20174L186%20194L200%20198Z%22%20fill%3D%22%238a5a3c%22/%3E%3Cpath%20d%3D%22M200%20126L186%20128C184%20136%20192%20144%20200%20146Z%22%20fill%3D%22%230c0605%22/%3E%3Cpath%20d%3D%22M200%20150C190%20150%20180%20148%20172%20144C168%20160%20174%20184%20200%20192Z%22%20fill%3D%22%234a0b0b%22/%3E%3Cpath%20d%3D%22M200%20176C190%20176%20184%20182%20184%20186C189%20190%20194%20191%20200%20191Z%22%20fill%3D%22%23c2453f%22/%3E%3Cpath%20d%3D%22M176%20146L181%20166L187%20149ZM190%20150L193%20157L197%20151ZM197%20151L199%20156L200%20151ZM180%20182L185%20167L190%20187ZM192%20188L195%20180L199%20190Z%22%20fill%3D%22%23fff6e4%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28400%2C0%29%20scale%28-1%2C1%29%22%3E%3Cpath%20d%3D%22M200%2066C178%2066%20160%2072%20150%2084C136%2070%20114%2072%20110%2090C106%20106%20114%20118%20126%20122L112%20138L130%20140L108%20164L134%20162L122%20188L150%20182L146%20204L174%20196L200%20214Z%22%20fill%3D%22%233a2115%22%20stroke%3D%22%23e0662a%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M132%2088C124%2086%20118%2094%20121%20104C123%20110%20129%20113%20134%20112C136%20102%20140%2096%20146%2092C142%2089%20137%2088%20132%2088Z%22%20fill%3D%22%23160b07%22/%3E%3Cpath%20d%3D%22M200%2096L188%20104L150%2098L168%20118L186%20124L200%20118Z%22%20fill%3D%22%23241209%22/%3E%3Cpath%20d%3D%22M157%20108L184%20118C180%20126%20166%20125%20157%20108Z%22%20fill%3D%22%23ff3b1f%22/%3E%3Ccircle%20cx%3D%22173%22%20cy%3D%22117%22%20r%3D%222.4%22%20fill%3D%22%23ffe28a%22/%3E%3Cpath%20d%3D%22M200%20120L182%20126L168%20146L172%20174L186%20194L200%20198Z%22%20fill%3D%22%238a5a3c%22/%3E%3Cpath%20d%3D%22M200%20126L186%20128C184%20136%20192%20144%20200%20146Z%22%20fill%3D%22%230c0605%22/%3E%3Cpath%20d%3D%22M200%20150C190%20150%20180%20148%20172%20144C168%20160%20174%20184%20200%20192Z%22%20fill%3D%22%234a0b0b%22/%3E%3Cpath%20d%3D%22M200%20176C190%20176%20184%20182%20184%20186C189%20190%20194%20191%20200%20191Z%22%20fill%3D%22%23c2453f%22/%3E%3Cpath%20d%3D%22M176%20146L181%20166L187%20149ZM190%20150L193%20157L197%20151ZM197%20151L199%20156L200%20151ZM180%20182L185%20167L190%20187ZM192%20188L195%20180L199%20190Z%22%20fill%3D%22%23fff6e4%22/%3E%3C/g%3E%3Cg%3E%3Cpath%20d%3D%22M40%20222C30%20190%2036%20168%2056%20160C76%20154%2096%20166%2098%20186C100%20202%2092%20214%2088%20222Z%22%20fill%3D%22%233a2115%22%20stroke%3D%22%23e0662a%22%20stroke-width%3D%222.5%22/%3E%3Cpath%20d%3D%22M44%20168C36%20158%2036%20146%2042%20138C44%20150%2050%20156%2056%20160ZM60%20160C56%20146%2060%20134%2070%20128C66%20142%2070%20152%2074%20159ZM78%20162C80%20148%2088%20140%2098%20138C90%20148%2088%20156%2090%20167Z%22%20fill%3D%22%23fff6e4%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28400%2C0%29%20scale%28-1%2C1%29%22%3E%3Cpath%20d%3D%22M40%20222C30%20190%2036%20168%2056%20160C76%20154%2096%20166%2098%20186C100%20202%2092%20214%2088%20222Z%22%20fill%3D%22%233a2115%22%20stroke%3D%22%23e0662a%22%20stroke-width%3D%222.5%22/%3E%3Cpath%20d%3D%22M44%20168C36%20158%2036%20146%2042%20138C44%20150%2050%20156%2056%20160ZM60%20160C56%20146%2060%20134%2070%20128C66%20142%2070%20152%2074%20159ZM78%20162C80%20148%2088%20140%2098%20138C90%20148%2088%20156%2090%20167Z%22%20fill%3D%22%23fff6e4%22/%3E%3C/g%3E%3C/svg%3E")}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#0b1626b8,#0b1626d9),var(--scene) center bottom/cover}
+header{height:232px;background:var(--scene) center bottom/cover;border-radius:0 0 16px 16px;display:flex;flex-direction:column;justify-content:flex-start;padding:0 12px}header h1,header p{text-shadow:0 1px 4px #000}header p{color:#dce9f7;font-size:11px;max-width:250px;line-height:1.3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:0 12px 40px}
+main,header,nav{max-width:720px;margin:auto}h1{font-size:22px;margin:14px 0 4px}h2{font-size:16px;margin:0 0 8px}
+p,.mut{color:var(--mut);font-size:13px;margin:4px 0}
+nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+button{cursor:pointer;white-space:nowrap}button.on,button.go{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+button:disabled{opacity:.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.card select,.card input,.card textarea{background:var(--bg);width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+label{font-size:12px;color:var(--mut);display:block;min-width:0}
+.big{font-size:30px;font-weight:700}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:5px 3px;text-align:left}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:8px 0;font-size:11px;color:#fff;text-align:center}.bar i{font-style:normal;line-height:22px;overflow:hidden}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;white-space:normal;border-width:2px;border-top:6px solid var(--t);min-width:0;background:var(--bg)}
+.slot{border-style:solid;border-color:var(--line);border-top-color:var(--t);border-radius:8px;text-align:center}
+.slot label{width:100%}.slot label.pic{width:auto;position:relative;cursor:pointer}.card .slot .pic input{position:absolute;inset:0;opacity:0;width:100%;padding:0}.slot .pic i{width:64px;height:64px;background-size:cover;background-position:center}.slot .x{font-size:10px;padding:2px 4px}
+.jrow{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;margin-top:6px}
+.card td input{padding:4px;font-size:12px;min-width:0}
+.gears{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;margin-top:6px}.tile{display:flex;flex-direction:column;align-items:center;padding:4px 0;min-width:0;border:2px solid var(--q);background:color-mix(in srgb,var(--q) 22%,var(--card))}.tile span{font-size:20px}.slot .tile small{font-size:9px;line-height:1.2;color:var(--ink)}.tile.on,button.tile.on{color:var(--ink);border-color:var(--ink);background:color-mix(in srgb,var(--q) 40%,var(--card))}
+.card .slot select{font-size:13px;letter-spacing:-.2px;padding:9px 1px;color:var(--ink);appearance:none;text-align:center;text-align-last:center;border-color:var(--acc)}.slot label:not(.pic)::after{content:'▾ change';display:block;font-size:10px}
+.slot i{font-style:normal;width:48px;height:48px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
+.slot b{font-size:14px;overflow-wrap:anywhere}.slot small{color:var(--mut);font-size:11px;line-height:1.3}
+.troop{margin-top:12px}.troop .row{justify-content:space-between;flex-wrap:nowrap}.troop button{min-width:40px}
+.card .troop input[type=number]{width:72px;text-align:center}
+input[type=range]{touch-action:pan-y;height:32px}button{touch-action:manipulation}
+summary{font-size:16px;font-weight:700;cursor:pointer;padding:2px 0}details[open]>summary{margin-bottom:8px}
+.gear{border-left:8px solid var(--q)}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<header><h1>Bear Rally Sim</h1><p>Unofficial fan tool. The game does not publish its damage formula, so results are estimates for comparing setups.</p></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+const CL=['Infantry','Lancer','Marksman'];
+// name,gen,class(0-2),first skill type,value at level 5,note
+// types: dmg atk let vuln def(enemy defence) hp(enemy health); '' = no bear damage
+const H=`Jessie,1,1,dmg,25
+Jasser,1,2,dmg,25
+Seo-yoon,1,2,atk,25
+Jeronimo,1,0,dmg,25
+Natalia,1,0,,0,Damage reduction
+Molly,1,1,,0,Damage reduction
+Zinman,1,2,,0,Defence and health
+Bahiti,1,2,,0,Damage reduction
+Sergey,1,0,,0,Damage reduction
+Patrick,1,1,,0,Health
+Ling Xue,1,1,,0,Cuts enemy attack
+Lumak Bokan,1,1,,0,Cuts enemy damage
+Gina,1,2,,0,No listed combat first skill
+Charlie,1,1,,0,Growth hero
+Cloris,1,2,,0,Growth hero
+Eugene,1,0,,0,Growth hero
+Smith,1,0,,0,Growth hero
+Flint,2,0,dmg,100,Infantry only
+Alonso,2,2,let,20,40% chance of +50%
+Philly,2,1,atk,15
+Mia,3,1,vuln,25,50% chance of +50%
+Greg,3,2,dmg,8,20% chance of +40%
+Logan,3,0,,0,Cuts enemy attack
+Lynn,4,2,dmg,20,40% chance of +50%
+Reina,4,1,norm,30,Normal attacks only (counted at half)
+Ahmose,4,0,,0,Defensive
+Gwen,5,2,vuln,25
+Hector,5,0,,0,Damage reduction
+Norah,5,1,dmg,15,Infantry and Marksmen
+Wayne,6,2,norm,25,Extra attack every 4 turns (averaged)
+Renee,6,1,dmg,100,Lancers only (rough average)
+Wu Ming,6,0,,0,Defensive
+Bradley,7,2,atk,25
+Edith,7,0,dmg,20,Lancers only
+Gordon,7,1,dmg,50,Lancers only (averaged)
+Sonya,8,1,dmg,20
+Hendrik,8,2,def,25
+Gatot,8,0,,0,Defence
+Magnus,9,0,atk,25
+Fred,9,1,,0,Cuts enemy lethality
+Xura,9,2,,0,Damage reduction
+Blanchette,10,2,let,25
+Gregory,10,0,atk,15
+Freya,10,1,,0,Cuts enemy attack
+Rufus,11,2,atk,25
+Eleonora,11,0,,0,Health
+Lloyd,11,1,,0,Cuts enemy lethality
+Hervor,12,0,let,25
+Karol,12,1,,0,Damage reduction
+Ligeia,12,2,def,25
+Flora,13,1,vuln,25,50% chance of +50%
+Gisela,13,0,,0,Defence
+Vulcanus,13,2,,0,Cuts enemy attack
+Dominic,14,1,dmg,20
+Elif,14,0,,0,Cuts enemy attack
+Cara,14,2,,0,Cuts enemy lethality
+Hank,15,0,let,25
+Viveca,15,2,atk,25
+Estrella,15,1,def,25
+Aisling,16,2,dmg,20,Sources differ: all troops or Marksmen
+Seigel,16,0,,0,Health
+Ursar,16,1,,0,Cuts enemy attack
+Bertha,17,1,let,25
+Eleanor,17,2,def,25
+Aiden,17,0,,0,Defence
+Jordan,18,0,,0,Health
+Aisha,18,2,,0,Damage reduction
+Nikola,18,1,,0,Cuts enemy attack
+Aurora,19,2,,0,Cuts enemy attack
+Balor,19,0,,0,Cuts enemy lethality
+Luca,19,1,def,25`.split('\n').map(l=>{const a=l.split(',');return{n:a[0],g:+a[1],c:+a[2],t:a[3],v:+a[4],note:a[5]||''}});
+const HM=Object.fromEntries(H.map(h=>[h.n,h]));
+const ONLY={Flint:[0],Norah:[0,2],Renee:[1],Edith:[1],Gordon:[1]};
+const TN={dmg:'Damage',atk:'Attack',let:'Lethality',vuln:'Enemy takes more',def:'Enemy defence down',norm:'Normal attack'};
+// attack, lethality per class
+const TIER={'T10':[[10,10],[13,14],[14,15]],'T11':[[12,12],[15,16],[16,17]],'T11 FC10':[[19,18],[28,26],[30,27]],'T12':[[15,15],[18,19],[19,20]],'T12 FC10':[[22,21],[31,29],[33,30]]};
+// name,rarity,effect key,max,description
+const PETS=[['Cave Lion','Mythic','atk',10,'Troop Attack %'],['Saber-tooth Tiger','Mythic','let',10,'Troop Lethality %'],['Snow Ape','Mythic','march',15000,'March size'],['Iron Rhino','Mythic','rally',150000,'Rally capacity'],['Frostscale Chameleon','Mythic','def',10,'Enemy Defence down %'],['Titan Roc','Rare','hp',5,'Enemy Health down %'],['Snow Leopard','Epic','speed',30,'March speed %'],['Mammoth','Mythic','',10,'Troop Defence % (no bear damage)'],['Frost Gorilla','Mythic','',10,'Troop Health % (no bear damage)'],['Cave Hyena','Common','',0,'Construction speed'],['Arctic Wolf','Uncommon','',0,'Chief stamina'],['Musk Ox','Uncommon','',0,'Gathering'],['Giant Tapir','Rare','',0,'Pet food'],['Giant Elk','Epic','',0,'Finds items'],['Abyssal Shelldragon','Special','',0,'Enemy Attack down (no bear damage)']];
+const PLV={Common:50,Uncommon:60,Rare:70,Epic:80,Mythic:100,Special:100};
+const TEN=[2.5,3,3.5,4,5,6,7,8,9,10];
+// active skill value for each skill level (one per 10 pet levels)
+const SK={'Cave Lion':TEN,'Saber-tooth Tiger':TEN,'Frostscale Chameleon':TEN,'Mammoth':TEN,'Frost Gorilla':TEN,'Snow Ape':[1500,3000,4500,6000,7500,9000,10500,12000,13500,15000],'Iron Rhino':[60000,70000,80000,90000,100000,110000,120000,130000,140000,150000],'Titan Roc':[1.5,2,2.5,3,3.5,4,5],'Snow Leopard':[15,17,19,21,23,25,27,30]};
+// refinement stage by colour; the best one opens at pet level 10, 20, 30, 40, 50
+const STG=['Not refined','Grey','Green','Blue','Purple','Gold (Mythic)'];
+const petStage=(n,r)=>Math.min(+S.pets[n]?.st||0,Math.floor(petLvl(n,r)/10),5);
+// mythic passive Attack %: [level, before advancement, after]
+const MP=[[1,.17,.17],[10,1.68,2.86],[20,4.53,5.7],[30,7.38,8.85],[40,10.52,11.99],[50,13.67,15.44],[60,17.12,18.88],[70,20.55,22.32],[80,24,26.05],[90,27.72,29.78],[100,31.46,33.52]];
+const petLvl=(n,r)=>Math.min(PLV[r],Math.max(0,+S.pets[n]?.lvl||0));
+const skillVal=(n,l)=>l&&SK[n]?SK[n][Math.min(SK[n].length,Math.max(1,Math.floor(l/10)))-1]:0;
+function passive(r,l){if(!l||!PMAX[r])return 0;if(r!='Mythic')return PMAX[r]*l/PLV[r];
+ let i=0;while(i<MP.length-1&&l>=MP[i+1][0])i++;const a=MP[i],b=MP[i+1];return b?a[2]+(b[1]-a[2])*(l-a[0])/(b[0]-a[0]):a[2]}
+const PMAX={Common:5.02,Uncommon:10.06,Rare:15.08,Epic:21.78,Mythic:33.52};
+// name, max talent attack, max talent lethality
+const EXP=[['Cyrille',15,0],['Agnes',0,0],['Holger',15,0],['Romulus',0,20],['Baldur',10,0],['Fabian',0,15],['Valeria',0,20],['Ronne',15,0],['Kathy',0,15],['Gareth',0,30]];
+const XS=[['cyCap','Cyrille: rally capacity',300000],['cyDep','Cyrille: deployment capacity',30000],['cyPts','Cyrille: damage points % (your score)',30],['roCap','Romulus: rally capacity',100000],['roDep','Romulus: deployment capacity',10000],['roAtk','Romulus: Attack % skill',10],['roLet','Romulus: Lethality % skill',10]];
+const Q=[['None','#888',0],['Grey','#9aa0a6',0],['Green','#3fa34d',10],['Blue','#2f7de1',20],['Purple','#8b4bd6',32],['Gold','#d9a514',50],['Red','#d83a34',100]];
+const SLOT=['Goggles','Boots','Gloves','Belt'];
+
+const D={tab:'Setup',gen:19,march:150000,cap:1200000,jm:75000,boosted:false,custom:{},buff:{atk:0,let:0,dep:0,def:0,trap:0,oa:0,ol:0},own:[100000,100000,400000],tier:['T12 FC10','T12 FC10','T12 FC10'],atk:[300,300,300],let:[300,300,300],incl:false,meta:'10/10/80',ratio:[10,10,80],lead:['Jeronimo','Molly','Bahiti'],join:['Jessie','Jasser','Seo-yoon'].concat(Array(11).fill('')).map(h=>[h,5,75000,'']),lx:{dmg:0,atk:0,let:0},t12n:0,t12l:3,gear:{},pets:{},exp:{},xs:{},real:'',realIdx:0,reports:[],meName:'',leaders:'Leader 1, 30\nLeader 2, 45\nLeader 3, 60',prep:300,gap:15,slots:6,mine:['Jessie','Jasser','Seo-yoon','Jeronimo','Gwen','Blanchette']};
+let S=structuredClone(D);
+const KEY='bearSim1';
+const $=(s)=>document.querySelector(s);
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=p=>p.split('.').reduce((o,k)=>o?.[k],S);
+function set(p,v){const k=p.split('.');let o=S;k.slice(0,-1).forEach(x=>o=o[x]??={});o[k.at(-1)]=v}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const num=(p,label,extra='')=>`<label>${label}<input type="number" min="0" data-p="${p}" value="${get(p)??0}" ${extra}></label>`;
+const sel=(p,label,opts,v=get(p))=>`<label>${label}<select data-p="${p}">${opts.map(o=>{const[a,b]=Array.isArray(o)?o:[o,o];return`<option value="${a}"${a==v?' selected':''}>${b}</option>`}).join('')}</select></label>`;
+const heroOpts=(c,none,gen=S.gen)=>(none?[['',none]]:[]).concat(H.filter(h=>(c==null||h.c==c)&&h.g<=gen).sort((a,b)=>a.g-b.g).map(h=>[h.n,`G${h.g} ${h.n}${h.t?` (${TN[h.t]} ${h.v}%)`:''}`]));
+
+function gearPct(c,s){const g=S.gear[c+'_'+s]||{};const q=+g.q||0;if(g.o>0)return +g.o;if(q<2)return 0;const l=Math.min(100,Math.max(1,+g.l||1));
+ let b=q==5?3.8+(l-1)*46.2/99:q==6?50+l*.5:Q[q][2]*l/100;return b*(q>=5?1+Math.min(20,+g.m||0)/10:1)}
+function bonus(){ // non-hero-skill bonuses
+ const a=[0,0,0],l=[0,0,0];let pa=0,ea=0,el=0,ra=0,rl=0;const P={};
+ PETS.forEach(([n,r,k])=>{const l=petLvl(n,r);pa+=passive(r,l);if(petStage(n,r)){ra+=+S.pets[n].ra||0;rl+=+S.pets[n].rl||0}if(S.pets[n]?.on&&k)P[k]=(P[k]||0)+skillVal(n,l)});
+ EXP.forEach(([n,am,lm])=>{const f=Math.min(100,+S.exp[n]||0)/100;ea+=am*f;el+=lm*f});
+ const x=k=>+S.xs[k]||0;
+ const U={...D.buff,...S.buff};if(+U.def)P.def=(P.def||0)+ +U.def;
+ for(let c=0;c<3;c++){
+  a[c]=+S.atk[c]+(S.incl?0:ra)+(P.atk||0)+ +U.atk+5*Math.min(5,+U.trap)+ +U.oa+(S.incl?0:pa+ea+x('roAtk'));
+  l[c]=+S.let[c]+(S.incl?0:rl)+(P.let||0)+ +U.let+ +U.ol+(S.incl?0:el+x('roLet')+gearPct(c,0)+gearPct(c,1));}
+ return{a,l,P,march:Math.round((S.boosted?+S.march:+S.march+(P.march||0)+x('cyDep')+x('roDep'))*(1+U.dep/100)),cap:S.boosted?+S.cap:+S.cap+(P.rally||0)+x('cyCap')+x('roCap'),pts:1+x('cyPts')/100}}
+const CAL={'10/10/80':[1,1,2.83],'20/30/50':[2,3,3.54],'30/30/40':[1.73,1.73,2]};
+function weights(){const B=bonus(),ref=TIER['T12 FC10'],target=CAL[S.meta];
+ return[0,1,2].map(c=>{const t=TIER[S.tier[c]][c],k=target[c]/(ref[c][0]*ref[c][1]);
+  let w=k*t[0]*t[1]*(1+B.a[c]/100)*(1+B.l[c]/100);
+  if(c==2&&S.tier[2].startsWith('T12'))w*=1+Math.min(8,S.t12n)*S.t12l*.005;return w})}
+function buffs(list){ // list of [name,level]; returns per-class multiplier
+ const B=bonus();
+ return[0,1,2].map(c=>{const s={dmg:+S.lx.dmg,atk:+S.lx.atk,let:+S.lx.let,vuln:0,def:B.P.def||0,norm:0,hp:B.P.hp||0};
+  list.forEach(([n,lv])=>{const h=HM[n];if(h&&h.t&&(!ONLY[n]||ONLY[n].includes(c)))s[h.t]+=h.v*lv/5*(n=='Reina'?.5:1)});
+  return Object.values(s).reduce((m,v)=>m*(1+v/100),1)})}
+const counted=()=>S.join.map((j,i)=>({n:j[0],l:+j[1],m:+j[2],i})).filter(j=>j.n&&j.m>0).sort((a,b)=>b.l-a.l||a.i-b.i).slice(0,4);
+const lineup=()=>S.lead.map(n=>[n,5]).concat(counted().map(j=>[j.n,j.l]));
+function dmg(troops,list){const w=weights(),m=buffs(list);return troops.reduce((t,n,c)=>t+w[c]*m[c]*Math.sqrt(Math.max(0,n)),0)/100}
+function fill(total,own){const m=buffs(lineup()),w=weights().map((x,i)=>x*m[i]),at=k=>w.map((x,i)=>Math.min(own[i],k*x*x));
+ const sum=a=>a[0]+a[1]+a[2];if(sum(own)<=total)return own.slice();let lo=0,hi=1;while(sum(at(hi))<total&&hi<1e30)hi*=2;
+ for(let i=0;i<80;i++){const m=(lo+hi)/2;sum(at(m))<total?lo=m:hi=m}return at(hi)}
+function rallyInfo(){const B=bonus(),want=B.march+S.join.reduce((t,j)=>t+(+j[2]||0),0),total=Math.min(want,B.cap);
+ const r=S.ratio.map(Number),rs=r[0]+r[1]+r[2]||1,troops=r.map(x=>total*x/rs),me=Math.min(B.march,total);
+ const d=dmg(troops,lineup());return{B,total,want,troops,d,me,mine:d*me/(total||1)*B.pts}}
+function bar(a){const t=a[0]+a[1]+a[2]||1;return`<div class="bar">${a.map((v,i)=>`<i style="width:${v/t*100}%;background:${['#4a6fa5','#2e8b6a','#b4541a'][i]}">${CL[i].slice(0,3)} ${Math.round(v/t*100)}%</i>`).join('')}</div>`}
+
+const card=(t,b)=>`<section class="card"><h2>${t}</h2>${b}</section>`;
+// free options: Rare and Epic heroes, Molly (sign-in) and Lucky Wheel heroes
+const F2P=new Set('Jessie,Jasser,Seo-yoon,Sergey,Bahiti,Patrick,Ling Xue,Lumak Bokan,Gina,Charlie,Cloris,Eugene,Smith,Molly,Zinman,Flint,Mia,Lynn,Hector,Renee,Bradley,Gatot,Fred,Blanchette,Eleonora,Karol,Vulcanus,Elif,Estrella,Aisling,Aiden,Nikola,Aurora'.split(','));
+const tag=n=>F2P.has(n)?'F2P':'Paid';
+// [F2P leaders, paid leaders] as infantry, lancer, marksman; one row per generation
+const LU=['Sergey,Molly,Bahiti|Jeronimo,Molly,Bahiti','Flint,Molly,Bahiti|Jeronimo,Philly,Alonso','Flint,Mia,Bahiti|Natalia,Mia,Alonso','Flint,Mia,Lynn|Jeronimo,Reina,Alonso','Hector,Mia,Lynn|Jeronimo,Reina,Gwen','Hector,Renee,Lynn|Jeronimo,Reina,Wayne','Hector,Mia,Bradley|Jeronimo,Mia,Bradley','Hector,Mia,Bradley|Jeronimo,Mia,Bradley','Hector,Mia,Bradley|Jeronimo,Mia,Bradley','Hector,Mia,Blanchette|Jeronimo,Mia,Blanchette','Hector,Mia,Blanchette|Jeronimo,Mia,Rufus','Hector,Mia,Blanchette|Jeronimo,Mia,Rufus','Hector,Mia,Blanchette|Jeronimo,Mia,Rufus','Hector,Mia,Blanchette|Jeronimo,Dominic,Rufus','Hector,Mia,Blanchette|Jeronimo,Dominic,Viveca','Hector,Mia,Aisling|Jeronimo,Dominic,Viveca','Hector,Mia,Aisling|Jeronimo,Dominic,Eleanor','Hector,Mia,Aisling|Jeronimo,Dominic,Eleanor','Hector,Mia,Aurora|Hector,Bertha,Eleanor'];
+function chosen(g,i){const def=LU[g-1].split('|')[i].split(','),u=S.custom?.[`g${g}_${i}`]||{};
+ const lead=def.map((n,c)=>u['l'+c]||n),pool=H.filter(h=>h.t&&h.g<=g&&(i||F2P.has(h.n))),sug=best4(pool,lead);
+ return{lead,join:sug.map((n,k)=>u['j'+k]??n),edited:Object.keys(u).length>0}}
+function lineups(){const g=+(S.hg||S.gen);
+ return card('F2P and pay-to-win options',sel('hg','Your server generation',[...Array(19)].map((_,i)=>[i+1,'Gen '+(i+1)]),g)+['Free to play','Pay to win'].map((t,i)=>{const{lead,join,edited}=chosen(g,i),p=`custom.g${g}_${i}.`;
+  const guide=g<=12||g==19||(g==16&&!i)||(g==17&&i);
+  return`<div class="card"><h2>${t}</h2><div class="grid">${lead.map((n,c)=>sel(p+'l'+c,`${CL[c]} leader (${tag(n)})`,heroOpts(c,null,g),n)).join('')}${join.map((n,k)=>sel(p+'j'+k,`Joiner ${k+1}${n?` (${tag(n)})`:''}`,heroOpts(null,'No hero',g),n)).join('')}</div>${g==19&&i?'<p>This trio is still being tested by its source, at about 1/21/78.</p>':''}<p>${edited?'Your own picks.':guide?'Leaders are based on published guide lineups.':'Leaders are my suggestion: no published table for this generation.'}</p><p class="row"><button class="go" data-a="lu" data-n="${i}">Use these heroes</button>${edited?`<button data-a="reset" data-n="${i}">Reset to suggestion</button>`:''}</p></div>`}).join('')
+ +'<p>Change any hero to match what you own, including paid heroes under Free to play. F2P here means Rare and Epic heroes, Molly and Lucky Wheel heroes. Spending still gets Lucky Wheel heroes faster and higher.</p>')}
+const fold=(t,b)=>`<details class="card"><summary>${t}</summary>${b}</details>`;
+const TC=['#4a6fa5','#2e8b6a','#b4541a'];
+const ICON=['🥽','🥾','🧤','🪢'];
+let openGear=null;
+function gearTile(c,i){const g=S.gear[c+'_'+i]||{},q=+g.q||0,k=c+'_'+i;return`<button class="tile${openGear==k?' on':''}" style="--q:${Q[q][1]}" data-a="gear" data-n="${k}" aria-label="${CL[c]} ${SLOT[i]}: ${Q[q][0]}" aria-expanded="${openGear==k}"><span aria-hidden="true">${ICON[i]}</span><small>${SLOT[i]}</small><small>${q?'Lv '+Math.min(100,+g.l||1)+(q>=5&&+g.m?' M'+Math.min(20,+g.m):''):'None'}</small></button>`}
+function gearEditor(){if(!openGear)return'<p>Tap a gear piece to set its colour and level.</p>';const[c,i]=openGear.split('_').map(Number),p='gear.'+openGear,q=+get(p+'.q')||0;
+ return`<div class="card gear" style="--q:${Q[q][1]}"><b>${CL[c]} ${SLOT[i]}</b> <span class="mut">${i<2?`Lethality +${gearPct(c,i).toFixed(1)}%`:'Troop Health: no bear damage'}</span><div class="grid">${sel(p+'.q','Colour',Q.map((x,j)=>[j,x[0]]),q)}${num(p+'.l','Level (1-100)','max="100"')}${q>=5?num(p+'.m','Mastery (0-20)','max="20"'):''}${i<2?num(p+'.o','Override % (0 = auto)','step="0.1"'):''}</div>${i<2?'<p>Gold and Red follow published tables. Green, Blue and Purple are estimates: use Override for your in-game %.</p>':''}<button data-a="gear" data-n="${openGear}">Done</button></div>`}
+const slots=()=>`<div class="slots">${S.lead.map((n,c)=>{const h=HM[n],img=S.img?.[n];return`<div class="slot" style="--t:${TC[c]}"><label class="pic" title="Add a picture for ${n}"><i aria-hidden="true"${img?` style="background-image:url(${img})"`:''}>${img?'':n[0]}</i><input type="file" accept="image/*" data-img="${n}" aria-label="Add picture for ${n}"></label>${img?`<button class="x" data-a="nopic" data-n="${n}">remove picture</button>`:'<small>+ picture</small>'}<label>${CL[c]}<select data-p="lead.${c}">${H.filter(x=>x.c==c&&(x.g<=S.gen||x.n==n)).sort((a,b)=>b.g-a.g).map(x=>`<option value="${x.n}"${x.n==n?' selected':''}>${x.n}</option>`).join('')}</select></label><small>G${h.g} · ${h.t?TN[h.t]+' +'+h.v+'%':'No bear damage'}</small><div class="gears">${SLOT.map((_,i)=>gearTile(c,i)).join('')}</div></div>`}).join('')}</div>`+gearEditor();
+function addPic(name,file){const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=document.createElement('canvas'),m=Math.min(im.width,im.height);k.width=k.height=128;k.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);(S.img??={})[name]=k.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);save();paint()};im.onerror=()=>URL.revokeObjectURL(url);im.src=url}
+const counts=()=>{const r=rallyInfo();return r.troops.map(v=>fmt(v)+' troops')};
+const troopRows=()=>{const n=counts();return CL.map((c,i)=>`<div class="troop"><div class="row"><span><b style="color:${TC[i]}">${c}</b><br><span class="mut" id="tc${i}">${n[i]}</span></span><span class="row" style="flex-wrap:nowrap"><button data-a="step" data-c="${i}" data-n="-1" aria-label="${c} down 1%">−</button><input type="number" min="0" max="100" data-p="ratio.${i}" value="${S.ratio[i]}" aria-label="${c} %">%<button data-a="step" data-c="${i}" data-n="1" aria-label="${c} up 1%">+</button></span></div><input type="range" min="0" max="100" data-r="${i}" value="${S.ratio[i]}" aria-label="${c} ratio" style="padding:0;accent-color:${TC[i]}"></div>`).join('')};
+function setRatio(k,v){const o=[0,1,2].filter(x=>x!=k),sum=+S.ratio[o[0]]+ +S.ratio[o[1]];v=Math.min(100,Math.max(0,v));
+ const first=Math.round((100-v)*(sum?S.ratio[o[0]]/sum:.5));S.ratio[k]=v;S.ratio[o[0]]=first;S.ratio[o[1]]=100-v-first}
+let scanMsg='';
+const OCR='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+// reads the game's "Damage Point Details" list: a name line, then "Damage Points: n"
+function parseReport(text){const out=[],lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
+ lines.forEach((ln,i)=>{const m=/points?\s*[:;]?\s*(\d[\d,. ]{4,})/i.exec(ln);if(!m)return;
+  const name=(lines[i-1]||'').replace(/^[^\p{L}\p{N}\[]+/u,'').replace(/[^\p{L}\p{N}\])]+$/u,'');
+  out.push([/points?\s*[:;]?\s*\d/i.test(name)||!name?'Player '+(out.length+1):name,+m[1].replace(/\D/g,'')])});
+ return out}
+// screenshots can overlap when scrolling, so the same player is only counted once
+function mergePlayers(a,b){b.forEach(p=>{if(!a.some(q=>q[1]==p[1]&&q[0].toLowerCase()==p[0].toLowerCase()))a.push(p)});return a.sort((x,y)=>y[1]-x[1])}
+const loadOCR=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src=OCR;e.onload=ok;e.onerror=()=>{e.remove();no(Error('load'))};document.head.appendChild(e)});
+// enlarge, then turn into black text on white; 'names' trims off the rank badges and avatars
+const prep=(file,names)=>new Promise((ok,no)=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=1600/im.width,c=document.createElement('canvas'),x0=names?.36:0,w=names?.59:1;c.width=Math.round(1600*w);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.drawImage(im,im.width*x0,0,im.width*w,im.height,0,0,c.width,c.height);
+ const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){const v=.299*p[i]+.587*p[i+1]+.114*p[i+2]>165?255:0;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0);URL.revokeObjectURL(url);ok(c)};im.onerror=no;im.src=url});
+async function scan(files,n){const say=m=>{scanMsg=m;paint()};
+ try{say('Loading the reader (needs internet the first time)…');await loadOCR();const w=await Tesseract.createWorker('eng');await w.setParameters?.({tessedit_pageseg_mode:'6'});let list=[];
+  for(let i=0;i<files.length;i++){say(`Reading screenshot ${i+1} of ${files.length}…`);let found=parseReport((await w.recognize(await prep(files[i],true))).data.text);
+   if(!found.length)found=parseReport((await w.recognize(await prep(files[i]))).data.text);list=mergePlayers(list,found)}
+  await w.terminate();if(list.length){S.reports[n]={list,who:0};save()}
+  say(list.length?`Rally ${n+1}: read ${list.length} players. Check the names and numbers.`:'No damage points found. Use a clear screenshot of Damage Point Details.')}
+ catch(e){say('The scanner could not run here. Check your internet or try the GitHub version of the app.')}}
+const pkey=n=>String(n).toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function applyScan(i){const R=S.reports[i],p=R?.list[+R.who||0];if(!p||!(+p[1]))return;const r=rallyInfo();S.realIdx=r.d;S.real=Math.round(p[1]*r.d/r.mine);scanMsg=`Matched to rally ${i+1}, led by ${esc(p[0])}.`}
+function scanBox(){const R=S.reports,all={};
+ R.forEach(x=>x.list.forEach(([n,d])=>{const k=pkey(n),o=all[k]??={n,d:0,c:0};o.d+=+d||0;o.c++}));
+ const rank=Object.entries(all).sort((a,b)=>b[1].d-a[1].d),me=all[S.meName],total=x=>x.list.reduce((t,p)=>t+(+p[1]||0),0),file=(i,l)=>`<label>${l}<input type="file" accept="image/*" multiple data-scan="${i}"></label>`;
+ let h=`<p>Add one report per rally from Damage Point Details. If one rally needs scrolling, select all its screenshots together. They are read on your phone.</p><p><b>${scanMsg}</b></p>`;
+ if(rank.length)h+=sel('meName','Which player are you?',[['','Pick your name']].concat(rank.map(([k,o])=>[k,esc(o.n)])),S.meName)+(me?`<p>Your damage across ${me.c} rall${me.c>1?'ies':'y'}</p><div class="big">${fmt(me.d)}</div>`:'')+`<table><tr><th>Rally</th><th>Total</th><th>Yours</th></tr>${R.map((x,i)=>{const mine=x.list.filter(p=>pkey(p[0])==S.meName).reduce((t,p)=>t+(+p[1]||0),0);return`<tr><td>${i+1}</td><td>${fmt(total(x))}</td><td>${mine?fmt(mine):'–'}</td></tr>`}).join('')}</table><p><b>All rallies: ${fmt(R.reduce((t,x)=>t+total(x),0))}</b></p>`;
+ h+=R.map((x,i)=>`<details class="card"><summary>Rally ${i+1}: ${x.list.length} players</summary><table><tr><th>Player</th><th>Damage points</th></tr>${x.list.map((p,j)=>`<tr><td><input data-p="reports.${i}.list.${j}.0" value="${esc(p[0])}" aria-label="Name"></td><td><input type="number" data-p="reports.${i}.list.${j}.1" value="${p[1]}" aria-label="Damage"></td></tr>`).join('')}</table>${sel(`reports.${i}.who`,'Who led this rally?',x.list.map((p,j)=>[j,esc(p[0])]),x.who||0)}<p>Set heroes, troops, ratio and joiners as they were, then match.</p><p class="row"><button class="go" data-a="apply" data-n="${i}">Match app to this rally</button><button data-a="drop" data-n="${i}">Remove</button></p>${file(i,'Replace screenshots')}</details>`).join('');
+ h+=file(R.length,`Add report for rally ${R.length+1}`);
+ if(rank.length)h+=`<details class="card"><summary>Alliance totals</summary><table><tr><th>Player</th><th>Rallies</th><th>Damage</th></tr>${rank.map(([k,o])=>`<tr><td>${esc(o.n)}</td><td>${o.c}</td><td>${fmt(o.d)}</td></tr>`).join('')}</table></details>`;
+ return h}
+let was=null;
+function joinTest(){const used=counted().map(j=>j.i),d=rallyInfo().d,g=was?(d/was-1)*100:0;
+ return`<h2 style="margin-top:14px">Joiner heroes</h2>${[0,1,2,3].map(i=>{const j=S.join[i];return`<div class="jrow"><label>Joiner ${i+1}${j[0]?used.includes(i)?' · counts':' · not counted':''}${sel(`join.${i}.0`,'',heroOpts(null,'No hero'),j[0])}</label><label>Skill${sel(`join.${i}.1`,'',[1,2,3,4,5],j[1])}</label></div>${j[0]?`<p>${HM[j[0]].t?TN[HM[j[0]].t]+' +'+(HM[j[0]].v*j[1]/5)+'%':'No bear damage'}</p>`:''}`}).join('')}${was?`<p><b>Last joiner change: ${g>=0?'+':''}${g.toFixed(1)}% rally damage</b></p>`:''}`}
+const rallyScreen=()=>card('Start rally',slots()+troopRows()+`<p><button class="go" data-a="use" style="width:100%">Use best ratio</button></p>${joinTest()}<div id="live">${liveHTML()}</div><button data-a="tab" data-n="Joiners">All players and best joiners</button>`);
+const heroList=()=>'<section class="card"><h2>All '+H.length+' heroes and their effects</h2><p>First expedition skill at level 5. This is the only skill a joiner adds.</p><table><tr><th>Gen</th><th>Hero</th><th>Bear effect</th></tr>'+[...H].sort((a,b)=>a.g-b.g).map(h=>`<tr><td>${h.g}</td><td>${h.n}<br><span class="mut">${CL[h.c]} · ${tag(h.n)}</span></td><td>${h.t?TN[h.t]+' +'+h.v+'%':'None'}<br><span class="mut">${h.note}</span></td></tr>`).join('')+'</table></section>';
+const VIEW={
+Setup(){const B=bonus();return fold('Your deployment and rally cap',`<div class="grid">${sel('gen','Highest hero generation',[...Array(19)].map((_,i)=>[i+1,'Gen '+(i+1)]))}${num('march','Your troop deployment')}${num('cap','Your rally cap')}</div><p><label class="row"><input type="checkbox" style="width:auto" data-p="boosted"${S.boosted?' checked':''}> These numbers already include pet and expert boosts</label></p><p><b>Total deployment ${fmt(B.march)} · Total rally cap ${fmt(B.cap)}</b></p>`)
++fold('Troops',`<div class="grid">${[0,1,2].map(c=>sel('tier.'+c,CL[c]+' tier',Object.keys(TIER))+num('own.'+c,CL[c]+' owned')+num('atk.'+c,CL[c]+' Attack %')+num('let.'+c,CL[c]+' Lethality %')).join('')}</div>
+<p><label class="row"><input type="checkbox" style="width:auto" data-p="incl"${S.incl?' checked':''}> My Attack and Lethality % already include gear, experts and pet passives (don't add them again)</label></p>
+<div class="grid">${num('t12n','Rally members with T12 Marksman skill (0-8)','max="8"')}${sel('t12l','T12 skill level',[1,2,3])}</div><p>T12 Infantry skill is defensive, so it adds no bear damage.</p>`)
++fold('Pets',PETS.map(([n,r,k,max,desc])=>{const l=petLvl(n,r),v=skillVal(n,l),top=Math.min(5,Math.floor(l/10)),st=petStage(n,r);return`<div class="card gear" style="--q:${Q[st][1]}"><b>${n}</b> <span class="mut">${desc}</span><div class="grid">${num(`pets.${n}.lvl`,`Pet level (0-${PLV[r]}, 0 = none)`,`max="${PLV[r]}"`)}${top?sel(`pets.${n}.st`,'Refinement stage',STG.slice(0,top+1).map((t,i)=>[i,t]),st):''}${st?num(`pets.${n}.ra`,'Refinement Attack %','step="0.01"')+num(`pets.${n}.rl`,'Refinement Lethality %','step="0.01"'):''}</div>${k?`<label class="row"><input type="checkbox" style="width:auto" data-p="pets.${n}.on"${S.pets[n]?.on?' checked':''}> Use active skill: ${v<100?v+'%':fmt(v)}</label>`:''}<p>Passive Attack +${passive(r,l).toFixed(2)}%</p></div>`}).join('')+`<p>Set each pet as it is in your game. Skill and passive Attack follow its level. Stages open at level 10 (Grey), 20 (Green), 30 (Blue), 40 (Purple) and 50 (Gold). Refinement rolls are random, so type your own percentages; the colour alone does not change the score.</p>`)+fold('Experts',`<div class="grid">${EXP.map(([n,a,l])=>num('exp.'+n,`${n} affinity (0-100): ${a?'Attack '+a+'%':l?'Lethality '+l+'%':'no damage bonus'}`,'max="100"')).join('')}${XS.map(([k,l,m])=>num('xs.'+k,`${l} (max ${fmt(m)})`)).join('')}</div><p>Affinity bonuses are scaled evenly up to the listed maximum. Enter the skill values you see in game.</p>`)},
+'Heroes & Damage'(){return fold('Scan a bear report',scanBox())+fold('Match to real damage',`<p>To turn points into damage: set up a rally you have run, enter its real damage from the report, then press Match.</p><div class="grid">${num('real','Real rally damage')}<label>&nbsp;<button data-a="cal">Match</button></label></div>`)
++fold('Leader extra skills',`<p>Only first skills are built in. Add the leader's other skills and exclusive gear here:</p><div class="grid">${num('lx.dmg','Extra Damage %')}${num('lx.atk','Extra Attack %')}${num('lx.let','Extra Lethality %')}</div>`)},
+
+Buffs(){const B=bonus(),o=[[0,'Off'],[10,'10%'],[20,'20%']],v={...D.buff,...S.buff};
+ return fold('City buffs',`<div class="grid">${sel('buff.atk','Troops Attack',o,v.atk)}${sel('buff.let','Troops Lethality',o,v.let)}${sel('buff.dep','Deployment Capacity',o,v.dep)}${sel('buff.def','Enemy Defence down',o,v.def)}</div><p>Turn these on only if your stats and deployment numbers were read without them. Troops Defence, Troops Health and Enemy Attack buffs are left out because they add no bear damage.</p>`)
+ +fold('Alliance and other buffs',`<div class="grid">${sel('buff.trap','Bear Trap enhancement',[0,1,2,3,4,5].map(n=>[n,n?`Level ${n}: +${n*5}% Attack`:'Off']),v.trap)}${num('buff.oa','Other Attack % (facilities, positions)')}${num('buff.ol','Other Lethality %')}</div>`)
+ +fold('Totals now',`<p><b>Your deployment ${fmt(B.march)}</b></p><table><tr><th>Troops</th><th>Attack</th><th>Lethality</th></tr>${CL.map((c,i)=>`<tr><td>${c}</td><td>${B.a[i].toFixed(1)}%</td><td>${B.l[i].toFixed(1)}%</td></tr>`).join('')}</table>`)},
+Joiners(){const r=rallyInfo(),B=r.B,lead=S.lead.map(n=>[n,5]),base=dmg(r.troops,lead),used=counted().map(j=>j.i);
+ const rank=H.filter(h=>h.t&&h.g<=S.gen).map(h=>({h,p:(dmg(r.troops,lead.concat([[h.n,5]]))/base-1)*100})).filter(x=>x.p>0).sort((a,b)=>b.p-a.p);
+ return card('Best 4 joiners for your rally',`<p>Worked out together, for your leader heroes, ratio and server generation.</p><ol>${best4().map(n=>`<li><b>${n}</b> <span class="mut">${TN[HM[n].t]}</span></li>`).join('')}</ol><button class="go" data-a="best">Put these in the rally</button>`)
+ +card('Rally cap',`<div class="big">${fmt(r.total)} / ${fmt(B.cap)}</div><p>${r.want>B.cap?`Over the cap by ${fmt(r.want-B.cap)} troops.`:`Room for ${fmt(B.cap-r.want)} more troops.`} Your deployment as leader: ${fmt(B.march)}.</p>`)
+ +fold('Players in the rally',S.join.map((j,i)=>`<div class="card"><b>Joiner ${i+1}</b> <span class="mut">${used.includes(i)?'skill counts':j[0]?'skill does not count':''}</span><div class="grid"><label>Player name<input data-p="join.${i}.3" value="${esc(j[3]||'')}"></label>${num(`join.${i}.2`,'Troop deployment (0 = not in)')}${sel(`join.${i}.0`,'First hero',heroOpts(null,'No hero'))}${sel(`join.${i}.1`,'Skill level',[1,2,3,4,5])}</div></div>`).join('')+'<p>The 4 highest skill levels count, even if the skill adds nothing against the bear. Ties go to whoever is listed first.</p>')
+ +fold('Every bear joiner, ranked','<p>Gain from adding that one hero to your leader heroes, at skill level 5.</p><table><tr><th>Hero</th><th>Effect</th><th>Gain</th></tr>'+rank.map(x=>`<tr><td>G${x.h.g} ${x.h.n}</td><td>${TN[x.h.t]} <span class="mut">${x.h.note}</span></td><td>+${x.p.toFixed(1)}%</td></tr>`).join('')+'</table>')},
+Ratio(){const B=bonus(),r=rallyInfo(),best=fill(r.total,[1e12,1e12,1e12]),mine=fill(B.march,S.own.map(Number)),
+ d=x=>dmg(x,lineup()),cur=r.d;
+return card('Calibration',sel('meta','Base the maths on the community ratio for',[['10/10/80','Late game: 10/10/80'],['20/30/50','Mid: 20/30/50'],['30/30/40','Early: 30/30/40']])+'<p>The optimiser starts from this ratio and shifts with your tiers, stats and heroes.</p>')
++card('Best rally ratio',bar(best)+`<p>${((d(best)/cur-1)*100).toFixed(1)}% against your current ${S.ratio.join('/')}.</p><button class="go" data-a="use">Use this ratio</button>`)
++card('Your march from troops you own',bar(mine)+`<table>${mine.map((v,i)=>`<tr><td>${CL[i]}</td><td>${fmt(v)}</td></tr>`).join('')}</table>`)
++card('Compare common ratios',`<table><tr><th>Ratio</th><th>Points</th></tr>${[[10,10,80],[5,5,90],[10,20,70],[20,30,50],[30,30,40],S.ratio.map(Number)].map(x=>{const s=x[0]+x[1]+x[2]||1;return`<tr><td>${x.join('/')}</td><td>${fmt(d(x.map(v=>r.total*v/s)))}</td></tr>`}).join('')}</table>`)},
+Timing(){const P=bonus().P,sp=1+(P.speed||0)/100,prep=+S.prep;
+ const L=S.leaders.split('\n').map(l=>l.split(',')).filter(a=>a[0].trim()).map((a,i)=>({n:a[0].trim(),m:Math.max(1,(+a[1]||30)/sp),s:i*S.gap}));
+ const rows=[];L.forEach(l=>{for(let t=l.s,k=1;t+prep+l.m<=1800&&k<100;t+=prep+2*l.m,k++)rows.push({n:l.n,k,t,hit:t+prep+l.m})});rows.sort((a,b)=>a.t-b.t);
+ const c=s=>`${Math.floor(s/60)}:${String(Math.round(s)%60).padStart(2,'0')}`;
+ plan='Bear rally plan (time after trap opens)\n'+rows.map(x=>`${c(x.t)} ${x.n} launches #${x.k}`).join('\n');
+ return card('Rally leaders',`<label>One per line: name, march seconds to the trap<textarea rows="6" data-p="leaders">${esc(S.leaders)}</textarea></label><div class="grid">${sel('prep','Rally timer',[[300,'5 minutes'],[180,'3 minutes'],[60,'1 minute']])}${num('gap','Seconds between first launches')}</div>${P.speed?'<p>Snow Leopard march speed applied to all leaders.</p>':''}`)
++card(`${rows.length} rallies hit in 30 minutes`,`<p>${L.map(l=>`${esc(l.n)}: ${rows.filter(x=>x.n==l.n).length}`).join(' · ')}</p><button class="go" data-a="copy">Copy plan for alliance chat</button><table><tr><th>Launch</th><th>Leader</th><th>Hits bear</th></tr>${rows.map(x=>`<tr><td>${c(x.t)}</td><td>${esc(x.n)} #${x.k}</td><td>${c(x.hit)}</td></tr>`).join('')}</table>`)},
+Practice(){return `<div id="game">${gameHTML()}</div>`+card('Your march slots',`<div class="grid">${sel('slots','Marches',[1,2,3,4,5,6])}</div><p>Pick the heroes you have built:</p><div class="row">${H.filter(h=>h.t&&h.g<=S.gen).map(h=>`<button data-a="mine" data-n="${h.n}" class="${S.mine.includes(h.n)?'on':''}">${h.n}</button>`).join('')}</div>`)},
+Rules(){const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';return card('The hunt',li(['Lasts 30 minutes, started by an R4 or R5.','A trap can be opened about every 47.5 hours.','Your own cooldown ends at 00:00 UTC on the third calendar day, counting the hunt day.','The bear does not fight back, so only damage matters.','Rewards depend on your own damage. Rallies cost no stamina.']))
+ +card('Rallies',li(['Up to 15 players in one rally.','You can have up to 6 marches out, each with different heroes.','The leader\'s 3 heroes use all their expedition skills.','Each joiner adds only the first skill of their first hero. 4 count, highest level first.','Exclusive gear "Rally Troops" skills work only for the leader.']))
+ +card('Before the trap opens',li(['Fill the trap with Explosive Arrowheads: +5% Attack per level, up to +25%.','Turn on city buffs and pet skills.','Save your leader and joiner formations.','Keep rallying until the timer ends.']))}
+};
+function best4(all=H.filter(h=>h.t&&h.g<=S.gen),names=S.lead){const t=rallyInfo().troops,lead=names.map(n=>[n,5]),pick=[];
+ for(let i=0;i<4;i++){const score=h=>dmg(t,lead.concat(pick.map(n=>[n,5]),[[h.n,5]]));pick.push(all.reduce((x,y)=>score(y)>score(x)?y:x).n)}return pick}
+function liveHTML(){const r=rallyInfo(),d=x=>{const t=x[0]+x[1]+x[2]||1;return dmg(x.map(v=>r.total*v/t),lineup())},raw=S.ratio.map(Number),sum=raw[0]+raw[1]+raw[2]||1,cur=raw.map(v=>v*100/sum),now=d(cur),best=d(fill(r.total,[1e12,1e12,1e12]));
+ let tip=null;for(let f=0;f<3;f++)for(let t=0;t<3;t++){const n=Math.min(5,Math.round(cur[f]));if(f==t||!n)continue;const x=cur.slice();x[f]-=n;x[t]+=n;const g=(d(x)/now-1)*100;if(!tip||g>tip.g)tip={f,t,n,g}}
+ const need=cur.map(v=>Math.round(r.me*v/100)),short=need.map((v,i)=>v>+S.own[i]?`${CL[i]} by ${fmt(v-S.own[i])}`:'').filter(Boolean);
+ return`${Math.round(sum)!=100?`<p>Your numbers add to ${fmt(sum)}%, so they are scaled to 100%.</p>`:''}${bar(cur)}<div class="big">${fmt(S.real>0&&S.realIdx>0?now*S.real/S.realIdx:now)} ${S.real>0&&S.realIdx>0?'damage':'points'}</div><p>${(now/best*100).toFixed(1)}% of the best ratio.</p>
+ <p><b>${tip&&tip.g>.05?`Add ${CL[tip.t]}: move ${tip.n}% from ${CL[tip.f]} for +${tip.g.toFixed(1)}%.`:'This is at or very near the best ratio.'}</b></p>
+ <table><tr><th>Your march</th><th>Send</th></tr>${need.map((v,i)=>`<tr><td>${CL[i]} (${S.tier[i]})</td><td>${fmt(v)}</td></tr>`).join('')}</table>${short.length?`<p>You are short of ${short.join(', ')}.</p>`:''}`}
+let plan='',G=null,timer=null;
+const rnd=a=>a[Math.random()*a.length|0];
+function newRally(by,own){const pool=H.filter(h=>h.t&&h.g<=S.gen);return{id:G.id++,by,launch:G.t+(+S.prep),m:20+Math.random()*40|0,j:own?[]:[...Array(Math.random()*4|0)].map(()=>[rnd(pool).n,5]),in:null,own}}
+function start(){G={t:0,id:1,r:[],score:0,hits:0,end:false,pick:''};for(let i=0;i<3;i++)G.r.push(newRally('Ally '+(i+1)));clearInterval(timer);timer=setInterval(tick,250);paint()}
+function tick(){G.t+=5;
+ G.r.forEach(r=>{if(!r.done&&G.t>=r.launch+r.m){r.done=true;if(r.in!==null){const B=bonus(),total=rallyInfo().total,ra=S.ratio.map(Number),s=ra[0]+ra[1]+ra[2]||1;
+   const list=S.lead.map(n=>[n,5]).concat(r.j.slice(0,4));G.score+=dmg(ra.map(x=>total*x/s),list)*Math.min(B.march,total)/total*B.pts;G.hits++}}});
+ G.r=G.r.filter(r=>!r.done||(r.in!==null&&G.t<r.launch+2*r.m));
+ if(G.t%40==0&&G.r.filter(r=>G.t<r.launch).length<5&&G.t<1400)G.r.push(newRally('Ally '+(1+(G.id%9))));
+ if(G.t>=1800){G.end=true;clearInterval(timer)}
+ const el=$('#game');if(el)el.innerHTML=gameHTML()}
+function gameHTML(){if(!G)return card('Practice hunt',`<p>A 30 minute hunt played in 90 seconds. Join rallies before they march, keep every march slot busy, and use your best hero where one of the 4 skill slots is free. Your score is your own damage points.</p><button class="go" data-a="start">Start hunt</button>`);
+ const busy=G.r.filter(r=>r.in!==null),used=busy.map(r=>r.in),free=S.slots-busy.length,c=`${Math.floor((1800-G.t)/60)}:${String((1800-G.t)%60).padStart(2,'0')}`;
+ if(G.pick&&used.includes(G.pick))G.pick='';
+ if(G.end)return card('Hunt over',`<div class="big">${fmt(G.score)}</div><p>${G.hits} rally hits.</p><button class="go" data-a="start">Play again</button>`);
+ return card(`⏱ ${c} left · ${fmt(G.score)} points`,`<p>Free marches: ${free}. Choose a hero, then join.</p><div class="row">${['',...S.mine].map(n=>`<button data-a="pick" data-n="${n}" class="${G.pick==n?'on':''}" ${n&&used.includes(n)?'disabled':''}>${n?n+(HM[n].t?' · '+TN[HM[n].t]:''):'Troops only'}</button>`).join('')}</div>
+<p><button data-a="own" ${!free||busy.some(r=>r.own)?'disabled':''}>Launch my own rally</button></p>`)+G.r.map(r=>card(`${r.by} ${G.t<r.launch?'· marches in '+(r.launch-G.t)+'s':'· on the way'}`,`<p>Skills ${Math.min(4,r.j.length)}/4: ${r.j.slice(0,4).map(j=>j[0]+' ('+TN[HM[j[0]].t]+')').join(', ')||'none'}</p>${r.in!==null?'<b>You are in</b>':G.t<r.launch?`<button class="go" data-a="join" data-n="${r.id}" ${free?'':'disabled'}>Join</button>`:'<span class="mut">Missed</span>'}`)).join('')}
+const TABS=['My Rally','Joiners','Ratio','Timing','Practice','Rules'];
+const heroPage=()=>location.hash=='#heroes';
+addEventListener('hashchange',()=>{paint();scrollTo(0,0)});
+const sid=t=>'s-'+t.split(' ')[0];
+VIEW['My Rally']=()=>rallyScreen()+VIEW['Heroes & Damage']()+VIEW.Setup()+VIEW.Buffs();
+function morph(a,b){const A=[...a.childNodes],B=[...b.childNodes];
+ B.forEach((n,i)=>{const o=A[i];if(!o){a.appendChild(n);return}
+  if(o.nodeName!=n.nodeName){a.replaceChild(n,o);return}
+  if(n.nodeType!=1){if(o.nodeValue!=n.nodeValue)o.nodeValue=n.nodeValue;return}
+  for(const t of [...o.attributes])if(!n.hasAttribute(t.name)&&!(o.nodeName=='DETAILS'&&t.name=='open'))o.removeAttribute(t.name);
+  for(const t of [...n.attributes])if(o.getAttribute(t.name)!==t.value)o.setAttribute(t.name,t.value);
+  if(o.nodeName=='TEXTAREA'){if(o!==document.activeElement)o.value=n.value;return}
+  morph(o,n);
+  if(o.nodeName=='INPUT'){if(o.type=='checkbox')o.checked=n.hasAttribute('checked');else if(o!==document.activeElement)o.value=n.getAttribute('value')??''}
+  if(o.nodeName=='SELECT'){const x=[...o.options].find(x=>x.hasAttribute('selected'))||o.options[0];if(x)o.value=x.value}});
+ A.slice(B.length).forEach(x=>x.remove())}
+let page;
+function show(html){const app=$('#app'),t=document.createElement('template'),now=heroPage();t.innerHTML=html;if(page!==now){app.innerHTML='';page=now}morph(app,t.content)}
+function paint(){const x=$('#nav').scrollLeft;
+ $('#nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-n="${t}">${t}</button>`).join('')+`<button data-a="heroes" class="${heroPage()?'on':''}">All Heroes</button>`;
+ if(heroPage()){show(`<p><button data-a="tab" data-n="My Rally">← Back to my rally</button></p>`+lineups()+heroList());$('#nav').scrollLeft=x;return}
+ show(TABS.map(t=>`<div id="${sid(t)}" style="scroll-margin-top:56px"><h1>${t}</h1>${VIEW[t]()}</div>`).join('')+'<div class="card" id="dock" style="position:sticky;bottom:0;margin:0;z-index:2"></div>');
+ dock();$('#nav').scrollLeft=x}
+function dock(){if(!$('#dock'))return;const r=rallyInfo(),k=S.real>0&&S.realIdx>0?S.real/S.realIdx:0;$('#dock').innerHTML=`<b>Rally: ${fmt(k?r.d*k:r.d)} ${k?'damage':'points'} · Your share: ${fmt(k?r.mine*k:r.mine)}</b>`}
+document.addEventListener('input',e=>{const i=e.target.dataset.r;if(i===undefined)return;setRatio(+i,+e.target.value);
+ const n=counts();[0,1,2].forEach(x=>{$(`[data-p="ratio.${x}"]`).value=S.ratio[x];$('#tc'+x).textContent=n[x];if(x!=+i)$(`[data-r="${x}"]`).value=S.ratio[x]});$('#live').innerHTML=liveHTML();dock();save()});
+document.addEventListener('change',e=>{if(e.target.dataset.scan){const f=[...e.target.files],n=Math.min(+e.target.dataset.scan,S.reports.length);e.target.value='';if(f.length)scan(f,n);return}const who=e.target.dataset.img;if(who){const f=e.target.files[0];e.target.value='';if(f)addPic(who,f);return}const p=e.target.dataset.p;if(!p){if(e.target.dataset.r!==undefined)paint();return}let v=e.target.type=='checkbox'?e.target.checked:e.target.value;
+ if(/\.st$/.test(p))v=+v;if(e.target.type=='number')v=Math.max(0,+v||0);const jm=/^join\.(\d+)\.[01]$/.exec(p);if(jm){was=rallyInfo().d;const j=S.join[+jm[1]];if(!+j[2])j[2]=S.jm}if(/\.who$/.test(p))v=+v;if(/^ratio\./.test(p)){setRatio(+p.slice(6),v);save();paint();return}if(['hg','gen','slots','prep','t12l','buff.atk','buff.let','buff.dep','buff.def','buff.trap'].includes(p))v=+v;set(p,v);save();paint()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,n=b.dataset.n;
+ if(a=='reset'){delete S.custom[`g${+(S.hg||S.gen)}_${n}`];save();paint();return}
+ if(a=='lu'){const g=+(S.hg||S.gen),c=chosen(g,+n);S.lead=c.lead;S.gen=g;S.join.forEach((j,k)=>{j[0]=c.join[k]||'';if(k<4&&j[0]){j[1]=5;if(!+j[2])j[2]=S.jm}});save();history.replaceState(null,'',location.pathname+location.search);paint();document.getElementById(sid('My Rally')).scrollIntoView();return}
+ if(a=='heroes'){location.hash='heroes';return}
+ if(a=='tab'){if(heroPage()){history.replaceState(null,'',location.pathname+location.search);paint()}document.getElementById(sid(n))?.scrollIntoView();return}
+ if(a=='gear'){openGear=openGear==n?null:n;paint();return}
+ if(a=='apply')applyScan(+n);
+ if(a=='drop'){S.reports.splice(+n,1);scanMsg=''}
+ if(a=='nopic')delete S.img[n];
+ if(a=='step')setRatio(+b.dataset.c,+S.ratio[+b.dataset.c]+ +n);
+ if(a=='best'){const p=best4();S.join.forEach((j,i)=>{j[0]=p[i]||'';if(i<4){j[1]=5;if(!+j[2])j[2]=S.jm}})}
+ if(a=='cal')S.realIdx=rallyInfo().d;
+ if(a=='use'){const best=fill(rallyInfo().total,[1e12,1e12,1e12]),t=best[0]+best[1]+best[2],r=best.map(v=>Math.round(v/t*100));r[2]=100-r[0]-r[1];S.ratio=r}
+ if(a=='copy'){const fail=()=>{b.insertAdjacentHTML('afterend',`<textarea rows="8" readonly>${esc(plan)}</textarea>`)};navigator.clipboard?navigator.clipboard.writeText(plan).then(()=>b.textContent='Copied',fail):fail();return}
+ if(a=='mine')S.mine=S.mine.includes(n)?S.mine.filter(x=>x!=n):[...S.mine,n];
+ if(a=='start'){start();return}
+ if(a=='pick'){G.pick=n;$('#game').innerHTML=gameHTML();return}
+ if(a=='join'){const r=G.r.find(r=>r.id==n);if(r&&G.t<r.launch&&G.r.filter(x=>x.in!==null).length<S.slots){r.in=G.pick;if(G.pick)r.j.push([G.pick,5]);G.pick=''}$('#game').innerHTML=gameHTML();return}
+ if(a=='own'){const r=newRally('My rally',true);r.in='';r.j=[...Array(4)].map(()=>[rnd(['Jessie','Jasser','Seo-yoon','Jeronimo']),5]);G.r.unshift(r);$('#game').innerHTML=gameHTML();return}
+ save();paint()});
+function boot(d){let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s)S=Object.assign(structuredClone(D),s);PETS.forEach(([n,r])=>{const p=S.pets[n];if(p?.on&&p.lvl===undefined)p.lvl=PLV[r]});if(s&&S.join.length<14)S.join=Array.from({length:14},(_,i)=>[S.join[i]?.[0]||'',S.join[i]?.[1]||5,i<(s.joiners??14)?+s.jm||75000:0,'']);paint()}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+</script>
+</body>
+</html>
