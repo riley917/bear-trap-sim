@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<title>Bear Rally Sim</title>
+<style>
+:root{--bg:#07090d;--panel:#11151c;--panel2:#171c24;--line:#333b48;--red:#ff241c;--red2:#b20d12;--ice:#dce8f5;--muted:#9da8b6;--gold:#ffbf28;--green:#39df87;--warn:#ff6b5c;--shadow:0 14px 34px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% -10%,#252a31 0,#0b0e13 34%,#050609 100%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:900px;margin:auto;min-height:100vh;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 30%)}
+header{position:sticky;top:0;z-index:20;height:76px;background:linear-gradient(180deg,#111318,#07080a);border-bottom:2px solid #e51a1a;display:flex;align-items:center;justify-content:space-between;padding:0 18px;box-shadow:0 4px 20px #000}.brand{font-weight:900;font-style:italic;font-size:clamp(24px,6vw,42px);letter-spacing:-1.5px;text-shadow:0 2px 0 #000}.brand span{color:var(--red)}.iconbtn{width:48px;height:48px;border:0;background:none;color:#fff;font-size:30px}.hero{position:relative;overflow:hidden;min-height:300px;background:radial-gradient(circle at 50% 40%,#4a1513,#160b0c 52%,#07080a 100%);border-bottom:1px solid #571212}.hero:before,.hero:after{content:"";position:absolute;width:44%;height:10px;background:var(--red);transform:rotate(-24deg);top:48%;opacity:.9;box-shadow:0 0 24px #f00}.hero:before{left:-5%}.hero:after{right:-5%;transform:rotate(24deg)}.bear{position:relative;z-index:1;text-align:center;padding:38px 16px 18px;font-size:150px;line-height:1;text-shadow:0 8px 0 #1b0b0b,0 0 35px #f11;filter:drop-shadow(0 12px 15px #000)}.claws{position:absolute;inset:0;z-index:2;pointer-events:none}.claws i{position:absolute;width:180px;height:14px;background:#f11;box-shadow:0 0 14px #f00;transform:rotate(-27deg);left:4%;top:28%}.claws i:nth-child(2){top:42%;left:2%;width:145px}.claws i:nth-child(3){top:56%;left:5%;width:120px}.hero-title{text-align:center;position:relative;z-index:3;margin:-5px auto 18px;width:max-content;max-width:90%;padding:12px 30px;border:1px solid #ef2a2a;border-radius:18px;background:linear-gradient(180deg,#171a1e,#08090b);box-shadow:var(--shadow);font-size:clamp(25px,7vw,48px);font-weight:900;font-style:italic}.hero-title span{color:var(--red)}
+main{padding:16px}.section{display:none}.section.active{display:block}.card{background:linear-gradient(180deg,#181d24,#0d1015);border:1px solid #3b424d;border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}.card h2,.card h3{margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.action{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:15px;border:1px solid #4a4f59;border-radius:17px;background:linear-gradient(180deg,#21171a,#100e11);color:#fff;box-shadow:0 8px 20px #0008}.action .ico{font-size:34px;width:46px;text-align:center}.action strong{display:block;font-size:17px}.action span{display:block;color:#aab2bd;font-size:13px;margin-top:3px}.primary{border-color:#ff2b23;background:linear-gradient(180deg,#ff2c24,#b3090d);font-weight:900}.gold{border-color:#d79a18}.green{border-color:#1c9f60}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{flex:1;min-width:130px}.field label{display:block;font-size:12px;color:#aab2bd;margin:0 0 5px}.field input,.field select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid #47505b;background:#090c10;color:#fff;outline:none}.field input:focus,.field select:focus{border-color:#f33}.btn{border:1px solid #4c5663;background:#1b222a;color:#fff;padding:11px 14px;border-radius:11px;font-weight:800}.btn.primary{border-color:#ff3027;background:linear-gradient(180deg,#ff3329,#b10b0f)}.btn.gold{background:#2a2110;border-color:#c38c18;color:#ffd66a}.btn.green{background:#10281d;border-color:#1da965;color:#6dffb0}.pill{display:inline-block;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#202630;color:#d9e3ee}.pill.gold{color:#ffd568}.pill.green{color:#6dffad}.pill.red{color:#ff8e87}.hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.hero-card{border:1px solid #c27f12;border-radius:13px;overflow:hidden;background:#0b0d10;text-align:center}.avatar{height:90px;display:grid;place-items:center;font-size:56px;background:radial-gradient(circle,#46351c,#111);overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;display:block}.hero-card .name{padding:8px;font-weight:800;font-size:13px}.metric{font-size:30px;font-weight:900}.result{border:1px solid #2e9c62;background:linear-gradient(180deg,#12251b,#0b1310);border-radius:16px;padding:16px}.bar{height:10px;border-radius:10px;background:#242b33;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#e51a1a,#ffbf28,#39df87)}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 8px}.tabs button{white-space:nowrap}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{padding:9px 6px;border-bottom:1px solid #2c333d;text-align:right}.table th:first-child,.table td:first-child{text-align:left}.notice{padding:12px;border-radius:12px;background:#171d24;border-left:4px solid var(--gold);color:#dce3eb}.danger{border-left-color:var(--red)}.success{border-left-color:var(--green)}
+nav{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(7,9,13,.97);border-top:1px solid #343a44;padding:7px 5px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}nav button{border:0;background:none;color:#aab2bd;font-weight:800;font-size:11px;padding:7px 2px;border-radius:10px}nav button b{display:block;font-size:23px;line-height:24px}nav button.active{color:#fff;background:linear-gradient(180deg,#3b1215,#170a0c);box-shadow:inset 0 0 0 1px #e51a1a}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.hero-grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:250px}.bear{font-size:115px;padding-top:30px}.action{padding:13px}.metric{font-size:25px}}
+
+.site-footer{padding:22px 16px 100px;text-align:center;border-top:1px solid #252b33;margin-top:24px;background:#07090c}
+.footer-disclaimer{font-size:11px;color:#8e98a5;line-height:1.5}
+.footer-credit{margin-top:7px;font-size:13px;color:#c7cdd5;letter-spacing:.2px}
+.footer-credit strong{color:#fff}
+</style>
+</head>
+<body>
+<div class="app">
+<header><button class="iconbtn" aria-label="Menu" onclick="show('home')">☰</button><div class="brand">Bear Rally <span>Sim</span></div><button class="iconbtn" aria-label="Settings" onclick="show('about')">⚙</button></header>
+<div class="hero"><div class="claws"><i></i><i></i><i></i></div><div class="bear">🐻</div><div class="hero-title">Bear Rally <span>Sim</span></div></div>
+<main>
+<section id="home" class="section active">
+<div class="card"><h2>Bear Rally Control Centre</h2><p class="muted">Plan • Optimise • Dominate</p><div class="grid"><button class="action primary" onclick="show('optimise')"><div class="ico">▶</div><div><strong>Start Rally</strong><span>Build the best setup</span></div></button><button class="action" onclick="show('report')"><div class="ico">📷</div><div><strong>Bear Report</strong><span>Scan & calibrate your report</span></div></button><button class="action gold" onclick="show('optimise')"><div class="ico">⚔️</div><div><strong>Troop Ratio Optimiser</strong><span>Find maximum predicted damage</span></div></button><button class="action" onclick="show('heroes')"><div class="ico">🏅</div><div><strong>Generation & Heroes</strong><span>Change generation and lineup</span></div></button></div></div>
+<div class="card"><h3>Current Setup</h3><div class="row"><span class="pill gold" id="homeGen">Gen 14</span><span class="pill" id="homeHeroes">Jeromino • Dominic • Rufus</span><span class="pill green" id="homeRatio">1 / 1 / 98</span></div></div>
+</section>
+<section id="report" class="section">
+<div class="card"><h2>Bear Report</h2><p class="muted">Upload a screenshot, review detected values, then calibrate the model against your real result.</p><div class="notice danger"><b>OCR status:</b> screenshot OCR is intentionally isolated here so the app can accept a real OCR engine later without changing the optimiser.</div><div class="row" style="margin-top:12px"><input id="reportFiles" type="file" accept="image/*" multiple class="field" style="padding:10px;background:#090c10;border:1px solid #47505b;border-radius:11px"><button class="btn primary" onclick="addReportScreenshots()">Add Screenshots</button></div><div class="row" style="margin-top:10px"><button class="btn green" onclick="runBatchOCR()">Run OCR on All</button><button class="btn" onclick="clearReportBatch()">Clear Batch</button></div><div id="ocrStatus" class="notice" style="margin-top:12px">No screenshots added yet. You can add the report in multiple screenshots.</div><div id="reportPreview" class="grid" style="margin-top:12px"></div></div>
+<div class="card"><h3>Detected / corrected values</h3><p class="muted small">OCR results are never treated as final automatically. Review or correct names, ranks and damage before using the data.</p><div id="detectedTableWrap"><div class="notice">No report rows detected yet.</div></div><div class="row" style="margin-top:12px"><div class="field"><label>Troops sent</label><input id="troops" type="number" min="1" value="1000000"></div><div class="field"><label>Actual damage</label><input id="actualDamage" type="number" min="0" value="0"></div><button class="btn green" onclick="calibrate()">Calibrate</button></div><p class="muted small" id="calibrationText">No calibration saved yet.</p></div>
+</section>
+<section id="optimise" class="section">
+<div class="card"><h2>Troop Ratio Damage Optimiser</h2><p class="muted">The optimiser evaluates every whole-number 3-way troop split from 0–100%. Use calibration to bring predicted damage closer to your own reports.</p><div class="row"><div class="field"><label>Generation</label><select id="genSelect" onchange="syncGeneration();renderHeroes()"></select></div><div class="field"><label>Total troops</label><input id="totalTroops" type="number" min="1" value="1000000"></div><button class="btn primary" onclick="optimise()">Optimise</button></div></div>
+<div id="optResult" class="result"><span class="pill gold">Ready</span><h3 style="margin:10px 0 4px">Best predicted setup</h3><div class="metric">1 / 1 / 98</div><p class="muted">Run the optimiser after selecting your generation.</p></div>
+<div class="card"><h3>Top candidates</h3><table class="table"><thead><tr><th>Ratio</th><th>Predicted</th><th>Relative</th></tr></thead><tbody id="candidateRows"></tbody></table></div>
+</section>
+<section id="heroes" class="section">
+<div class="card"><h2>Generation & Hero Selection</h2><p class="muted">Hero data is kept in one updateable data source. The app detects the latest generation from the data and is structured so a future remote JSON feed can be added without redesigning the app.</p><div class="field"><label>Generation</label><select id="heroGen" onchange="renderHeroes()"></select></div></div><div class="card"><div id="heroCards" class="hero-grid"></div></div>
+</section>
+<section id="results" class="section"><div class="card"><h2>Results</h2><div id="resultContent"><div class="notice">Run the optimiser to populate results.</div></div></div></section>
+<section id="guide" class="section"><div class="card"><h2>Guide</h2><div class="notice">1. Select your generation and heroes.<br>2. Run the ratio optimiser.<br>3. Scan a report and correct any OCR values.<br>4. Enter actual damage to calibrate.<br>5. Re-run the optimiser for a closer personal prediction.</div></div></section>
+<section id="about" class="section"><div class="card"><h2>About Bear Rally Sim</h2><p class="muted">A mobile-first rally planning and troop-ratio tool. The interface, hero data and optimiser are separated so future generations can be added cleanly.</p><span class="pill">Version 1.1 • Gen 1–19 database</span><p class="small muted" style="margin-top:12px">Built and created by <b>Riley 917</b>.</p></div></section>
+</main>
+<footer class="site-footer">
+  <div class="footer-disclaimer">Unofficial fan tool • Not affiliated with or endorsed by Whiteout Survival or its publisher.</div>
+  <div class="footer-credit">Built and created by <strong>Riley 917</strong></div>
+</footer>
+<nav><button data-tab="home" class="active" onclick="show('home')"><b>⌂</b>Home</button><button data-tab="optimise" onclick="show('optimise')"><b>▥</b>Stats</button><button data-tab="results" onclick="show('results')"><b>🏆</b>Results</button><button data-tab="guide" onclick="show('guide')"><b>☷</b>Guide</button><button data-tab="about" onclick="show('about')"><b>ⓘ</b>About</button></nav>
+</div>
+<script>
+const HERO_DATA={
+  "Gen 1":[
+    {name:"Jeronimo",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_jeronimo.8fffbaef.webp"},{name:"Natalia",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_natalia.f8432f30.webp"},{name:"Molly",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_molly.aa897ec4.webp"},{name:"Zinman",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_zinman.b3516237.webp"}
+  ],
+  "Gen 2":[{name:"Flint",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_flint.68cbf10a.webp"},{name:"Philly",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_philly.b76b14d2.webp"},{name:"Alonso",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_alonso.3c08baa4.webp"}],
+  "Gen 3":[{name:"Logan",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_logan.0499b482.webp"},{name:"Mia",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_mia.69a382c1.webp"},{name:"Greg",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_greg.f0c3d725.webp"}],
+  "Gen 4":[{name:"Ahmose",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_ahmose.b598bffb.webp"},{name:"Reina",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_reina.9ac637e0.webp"},{name:"Lynn",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_lynn.c9872cba.webp"}],
+  "Gen 5":[{name:"Hector",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_hector.9e3306d6.webp"},{name:"Norah",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_norah.19ba4900.webp"},{name:"Gwen",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_gwen.1f4554be.webp"}],
+  "Gen 6":[{name:"Wu Ming",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_wu_ming.1062f4c6.webp"},{name:"Renee",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_renee.eaec3b98.webp"},{name:"Wayne",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_wayne.221e89ca.webp"}],
+  "Gen 7":[{name:"Edith",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_edith.47b0c76a.webp"},{name:"Gordon",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_gordon.4cd0d792.webp"},{name:"Bradley",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_bradley.d53714ce.webp"}],
+  "Gen 8":[{name:"Gatot",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_gatot.1d05c2be.webp"},{name:"Sonya",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_sonya.f933c91c.webp"},{name:"Hendrik",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_hendrik.edcb5117.webp"}],
+  "Gen 9":[{name:"Magnus",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_magnus.bf9a42ee.webp"},{name:"Fred",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_fred.eb409a30.webp"},{name:"Xura",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_xura.e1709c40.webp"}],
+  "Gen 10":[{name:"Gregory",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_gregory.d3395bbe.webp"},{name:"Freya",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_freya.fe7ec8a0.webp"},{name:"Blanchette",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_blanchette.f555e152.webp"}],
+  "Gen 11":[{name:"Eleonora",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_eleonora.76b96a38.webp"},{name:"Lloyd",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_lloyd.3b6cb31b.webp"},{name:"Rufus",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_rufus.c3758422.webp"}],
+  "Gen 12":[{name:"Hervor",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_hervor.35b36669.webp"},{name:"Karol",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_karol.3152d5f8.webp"},{name:"Ligeia",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_ligeia.090a589a.webp"}],
+  "Gen 13":[{name:"Gisela",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_gisela.3ac6599e.webp"},{name:"Flora",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_flora.0dfac48b.webp"},{name:"Vulcanus",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_vulcanus.6b378b32.webp"}],
+  "Gen 14":[{name:"Elif",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_elif.133113e6.webp"},{name:"Dominic",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_dominic.7f3166af.webp"},{name:"Cara",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_cara.5c18ab1f.webp"}],
+  "Gen 15":[{name:"Hank",class:"Infantry",image:"https://wos-helper.com/assets/img/hero_hank.6b12ea83.webp"},{name:"Estrella",class:"Lancer",image:"https://wos-helper.com/assets/img/hero_estrella.b12ec867.webp"},{name:"Viveca",class:"Marksman",image:"https://wos-helper.com/assets/img/hero_viveca.bfddec39.webp"}],
+  "Gen 16":[{name:"Seigel",class:"Infantry",image:"https://wosunraveled.com/assets/game/heroes/head/50059.webp?v=1795175252"},{name:"Ursar",class:"Lancer",image:"https://wosunraveled.com/assets/game/heroes/head/50060.webp?v=1795175252"},{name:"Aisling",class:"Marksman",image:"https://wosunraveled.com/assets/game/heroes/head/50061.webp?v=1795175252"}],
+  "Gen 17":[{name:"Aiden",class:"Infantry",image:"https://wosunraveled.com/assets/game/heroes/head/50062.webp?v=1795175252"},{name:"Bertha",class:"Lancer",image:"https://wosunraveled.com/assets/game/heroes/head/50063.webp?v=1795175252"},{name:"Eleanor",class:"Marksman",image:"https://wosunraveled.com/assets/game/heroes/head/50064.webp?v=1795175252"}],
+  "Gen 18":[{name:"Jordan",class:"Infantry",image:"https://wosunraveled.com/assets/game/heroes/head/50065.webp?v=1795175252"},{name:"Nikola",class:"Lancer",image:"https://wosunraveled.com/assets/game/heroes/head/50066.webp?v=1795175252"},{name:"Aisha",class:"Marksman",image:"https://wosunraveled.com/assets/game/heroes/head/50067.webp?v=1795175252"}],
+  "Gen 19":[{name:"Balor",class:"Infantry",image:"https://wosunraveled.com/assets/game/heroes/head/50068.webp?v=1795175252"},{name:"Luca",class:"Lancer",image:"https://wosunraveled.com/assets/game/heroes/head/50069.webp?v=1795175252"},{name:"Aurora",class:"Marksman",image:"https://wosunraveled.com/assets/game/heroes/head/50070.webp?v=1795175252"}]
+};
+const GENERATIONS=Object.keys(HERO_DATA);
+const CURRENT_GENERATION=GENERATIONS[GENERATIONS.length-1];
+const MODEL={Infantry:.10,Lancer:.10,Marksman:.80};
+let state={gen:CURRENT_GENERATION,ratio:[1,1,98],prediction:0,actual:0,multiplier:1};
+try{const s=JSON.parse(localStorage.getItem('bearRallyState'));if(s)state={...state,...s}}catch(e){}
+function save(){localStorage.setItem('bearRallyState',JSON.stringify(state))}
+function clearCalibration(){state.multiplier=1;state.actual=0;save();document.getElementById('calibrationText').textContent='Calibration cleared.'}
+function show(id){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+function syncGeneration(){state.gen=document.getElementById('genSelect').value;document.getElementById('heroGen').value=state.gen;document.getElementById('homeGen').textContent=state.gen;save();}
+function fillGenerationSelects(){[document.getElementById('genSelect'),document.getElementById('heroGen')].forEach(sel=>{sel.innerHTML=GENERATIONS.map(g=>`<option value="${g}">${g}${g===CURRENT_GENERATION?' — Latest':''}</option>`).join('');sel.value=state.gen})}
+function heroInitials(name){return name.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()}
+function renderHeroes(){const gen=document.getElementById('heroGen').value;state.gen=gen;document.getElementById('genSelect').value=gen;document.getElementById('homeGen').textContent=gen;document.getElementById('heroCards').innerHTML=HERO_DATA[gen].map(h=>`<div class="hero-card"><div class="avatar" aria-label="${h.name} portrait">${h.image?`<img src="${h.image}" alt="${h.name} portrait" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:``}<span style="display:${h.image?'none':'grid'}">${heroInitials(h.name)}</span></div><div class="name">${h.name}<br><span class="small muted">${h.class}</span></div></div>`).join('');document.getElementById('homeHeroes').textContent=HERO_DATA[gen].map(h=>h.name).join(' • ');save()}
+function modelDamage(a,b,c){const total=a+b+c||1;const x=a/total,y=b/total,z=c/total;let synergy=1;const heroes=HERO_DATA[state.gen];synergy=1;let base=(MODEL.Infantry*x)+(MODEL.Lancer*y)+(MODEL.Marksman*z);let concentration=1+0.55*z-0.18*Math.abs(x-y);return base*concentration*synergy*state.multiplier*1000000}
+function optimise(){syncGeneration();const total=Number(document.getElementById('totalTroops').value)||1000000;let best={d:-Infinity,r:[1,1,98]};const arr=[];for(let a=1;a<=98;a++){for(let b=1;b<=99-a;b++){const c=100-a-b;const d=modelDamage(a,b,c);if(d>best.d)best={d,r:[a,b,c]};if(arr.length<20||d>arr[arr.length-1].d){arr.push({d,r:[a,b,c]});arr.sort((p,q)=>q.d-p.d);if(arr.length>20)arr.pop()}}}state.ratio=best.r;state.prediction=best.d*(total/1000000);save();document.getElementById('homeRatio').textContent=best.r.join(' / ');document.getElementById('optResult').innerHTML=`<span class="pill green">Best predicted</span><h3 style="margin:10px 0 4px">Recommended troop ratio</h3><div class="metric">${best.r.join(' / ')}</div><p class="muted">Estimated damage: <b>${Math.round(state.prediction).toLocaleString()}</b></p><div class="bar"><i style="width:${Math.min(100,Math.max(5,best.r[2]))}%"></i></div>`;document.getElementById('candidateRows').innerHTML=arr.slice(0,10).map((x,i)=>`<tr><td>${x.r.join(' / ')}</td><td>${Math.round(x.d*(total/1000000)).toLocaleString()}</td><td>${i===0?'<span class="pill green">Best</span>':Math.round((x.d/best.d)*100)+'%'}</td></tr>`).join('');document.getElementById('resultContent').innerHTML=`<div class="result"><span class="pill gold">${state.gen}</span><h3>Recommended ratio</h3><div class="metric">${best.r.join(' / ')}</div><p>Predicted damage: <b>${Math.round(state.prediction).toLocaleString()}</b></p><p class="muted small">Prediction uses the current model and calibration multiplier. It should be validated against real reports before being treated as an exact game value.</p></div>`;show('optimise')}
+let reportBatch=[];
+let detectedRows=[];
+function setOCRStatus(msg,type='notice'){const el=document.getElementById('ocrStatus');el.className='notice'+(type==='danger'?' danger':type==='success'?' success':'');el.innerHTML=msg}
+function addReportScreenshots(){
+  const input=document.getElementById('reportFiles');
+  if(!input.files.length){setOCRStatus('Choose one or more screenshots first.','danger');return}
+  [...input.files].forEach(file=>{reportBatch.push({file,url:URL.createObjectURL(file),name:file.name})});
+  input.value=''; renderReportBatch();
+  setOCRStatus(`<b>${reportBatch.length} screenshot${reportBatch.length===1?'':'s'} queued.</b> Add every part of the report, then run OCR. The screenshots will be treated as one report.`);
+}
+function renderReportBatch(){
+ const box=document.getElementById('reportPreview');
+ box.innerHTML=reportBatch.map((x,i)=>`<div class="card" style="margin:0"><div class="small muted">Screenshot ${i+1} • ${x.name}</div><img src="${x.url}" alt="Report screenshot ${i+1}" style="width:100%;margin-top:8px;border-radius:10px;border:1px solid #444"><button class="btn" style="margin-top:8px" onclick="removeReportScreenshot(${i})">Remove</button></div>`).join('');
+}
+function removeReportScreenshot(i){URL.revokeObjectURL(reportBatch[i].url);reportBatch.splice(i,1);renderReportBatch();setOCRStatus(reportBatch.length?`${reportBatch.length} screenshot${reportBatch.length===1?'':'s'} remaining.`:'No screenshots added yet.');}
+function clearReportBatch(){reportBatch.forEach(x=>URL.revokeObjectURL(x.url));reportBatch=[];detectedRows=[];renderReportBatch();renderDetectedRows();setOCRStatus('Batch cleared. You can add the report in multiple screenshots.');}
+function renderDetectedRows(){
+ const wrap=document.getElementById('detectedTableWrap');
+ if(!detectedRows.length){wrap.innerHTML='<div class="notice">No report rows detected yet.</div>';return}
+ const rows=[...detectedRows].sort((a,b)=>(a.rank||999)-(b.rank||999));
+ const missing=[]; for(let i=1;i<=Math.max(...rows.map(r=>r.rank||0));i++){if(!rows.some(r=>r.rank===i))missing.push(i)}
+ wrap.innerHTML=`<div class="notice ${missing.length?'danger':'success'}"><b>${rows.length} row${rows.length===1?'':'s'} detected.</b> ${missing.length?`Missing rank${missing.length>1?'s':''}: ${missing.join(', ')}. Check the screenshots or add another image.`:'No rank gaps detected.'}</div><div style="overflow:auto;margin-top:10px"><table class="table"><thead><tr><th>Rank</th><th>Player</th><th>Damage</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td><input aria-label="Rank" value="${r.rank??''}" inputmode="numeric" style="width:55px;background:#090c10;color:#fff;border:1px solid #47505b;border-radius:7px;padding:6px" onchange="editDetected(${i},'rank',this.value)"></td><td><input aria-label="Player" value="${escapeHtml(r.name||'')}" style="min-width:130px;background:#090c10;color:#fff;border:1px solid #47505b;border-radius:7px;padding:6px" onchange="editDetected(${i},'name',this.value)"></td><td><input aria-label="Damage" value="${r.damage??''}" inputmode="numeric" style="width:150px;background:#090c10;color:#fff;border:1px solid #47505b;border-radius:7px;padding:6px" onchange="editDetected(${i},'damage',this.value)"></td><td><button class="btn" onclick="deleteDetected(${i})">×</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function editDetected(index,key,value){const rows=[...detectedRows].sort((a,b)=>(a.rank||999)-(b.rank||999));const row=rows[index];if(!row)return;if(key==='rank')row.rank=Number(String(value).replace(/\D/g,''))||null;else if(key==='damage')row.damage=Number(String(value).replace(/[^0-9]/g,''))||0;else row.name=value.trim();detectedRows=rows;renderDetectedRows();}
+function deleteDetected(index){const rows=[...detectedRows].sort((a,b)=>(a.rank||999)-(b.rank||999));const target=rows[index];detectedRows=detectedRows.filter(r=>r!==target);renderDetectedRows();}
+function parseOCRText(text){
+ const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean); const found=[];
+ for(let i=0;i<lines.length;i++){
+   const dmg=lines[i].match(/(?:Damage\s*Points?\s*[:\-]?\s*)?([0-9]{1,3}(?:[, ]?[0-9]{3}){2,})/i); if(!dmg) continue;
+   const damage=Number(dmg[1].replace(/[^0-9]/g,'')); if(!damage) continue;
+   let rank=null,name='';
+   for(let j=Math.max(0,i-3);j<i;j++){
+     const rm=lines[j].match(/^(?:#\s*)?(\d{1,2})(?:\s+|$)/); if(rm) rank=Number(rm[1]);
+   }
+   for(let j=i-1;j>=Math.max(0,i-3);j--){
+     const candidate=lines[j].replace(/^(?:#\s*)?\d{1,2}\s*/,'').trim();
+     if(candidate && !/damage|points/i.test(candidate) && !/^\d+$/.test(candidate)){name=candidate;break}
+   }
+   found.push({rank,name,damage});
+ }
+ return found;
+}
+async function runBatchOCR(){
+ if(!reportBatch.length){setOCRStatus('Add at least one screenshot before running OCR.','danger');return}
+ setOCRStatus('Loading OCR engine… this can take a little while on a phone.');
+ try{
+   if(!window.Tesseract){await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js')}
+   const worker=await Tesseract.createWorker('eng');
+   const all=[];
+   for(let i=0;i<reportBatch.length;i++){
+     setOCRStatus(`<b>OCR ${i+1}/${reportBatch.length}</b> — reading screenshot…`);
+     const {data}=await worker.recognize(reportBatch[i].file); all.push(...parseOCRText(data.text));
+   }
+   await worker.terminate();
+   const merged=new Map();
+   all.forEach(r=>{const key=r.rank?`rank:${r.rank}`:`row:${r.name}|${r.damage}`; if(!merged.has(key)||(!merged.get(key).name&&r.name))merged.set(key,r)});
+   detectedRows=[...merged.values()]; renderDetectedRows();
+   setOCRStatus(`<b>OCR complete.</b> ${detectedRows.length} candidate row${detectedRows.length===1?'':'s'} found across ${reportBatch.length} screenshot${reportBatch.length===1?'':'s'}. Please review the table before using the values.`,detectedRows.length?'success':'danger');
+ }catch(e){setOCRStatus(`<b>OCR could not run.</b> ${escapeHtml(e.message||String(e))}<br>Images are still loaded and the table can be entered/corrected manually.`,'danger')}
+}
+function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('Could not load the OCR library. Check your internet connection and try again.'));document.head.appendChild(s)})}
+function calibrate(){const actual=Number(document.getElementById('actualDamage').value)||0;if(actual<=0||state.prediction<=0){document.getElementById('calibrationText').textContent='Run the optimiser and enter a real damage value first.';return}state.actual=actual;state.multiplier=actual/state.prediction;save();document.getElementById('calibrationText').textContent=`Calibration saved. Multiplier: ${state.multiplier.toFixed(4)}. Future predictions will be adjusted using this value.`;}
+function init(){if(!GENERATIONS.includes(state.gen))state.gen=CURRENT_GENERATION;fillGenerationSelects();document.getElementById('genSelect').value=state.gen;document.getElementById('heroGen').value=state.gen;document.getElementById('homeGen').textContent=state.gen;document.getElementById('homeRatio').textContent=state.ratio.join(' / ');renderHeroes();}
+init();
+</script>
+</body></html>
