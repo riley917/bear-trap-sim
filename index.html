@@ -250,10 +250,10 @@ const WID={Jeronimo:'a',Natalia:'l',Molly:'-',Zinman:'-',Flint:'-',Philly:'-',Al
 // widget troop Lethality % at level 10 by generation; gens 11, 13, 15-18 and 20 are estimates
 const WMAX=[0,50,60,70,92.5,111,133.5,160.5,193,232,277.5,320,362.5,405,447.5,490,532.5,575,617.5,660,700],WEST=[11,13,15,16,17,18,20];
 const widLv=n=>WID[n]?Math.min(10,+S.wid?.[n]?.l||0):0;
-const widLeth=n=>{const l=widLv(n);return l?+S.wid[n].o||Math.round(WMAX[HM[n].g]*l*10)/100:0};
+const widLeth=n=>{const l=widLv(n);return l?Math.round(WMAX[HM[n].g]*l*10)/100:0};
 const widSkill=n=>{const l=widLv(n);return l>1&&WID[n]!='-'?5+2.5*(Math.floor(l/2)-1):0};
-function widUI(n){if(!WID[n])return'<small>No widget</small>';const l=widLv(n),g=HM[n].g,sk=widSkill(n);
- return`<label class="wid">Widget<select data-p="wid.${n}.l">${[...Array(11)].map((_,i)=>`<option value="${i}"${i==l?' selected':''}>${i?'Lv '+i:'None'}</option>`).join('')}</select></label>${l?`<small>Lethality +${widLeth(n)}%${sk?`<br>Rally ${WID[n]=='a'?'Attack':'Lethality'} +${sk}%`:''}</small>${WEST.includes(g)?`<label class="wid">Your Lethality %<input type="number" step="0.1" data-p="wid.${n}.o" value="${+S.wid[n].o||''}" placeholder="est."></label>`:''}`:''}`}
+function widUI(n){if(!WID[n])return'<small>No widget</small>';const l=widLv(n),sk=widSkill(n);
+ return`<label class="wid">Widget<select data-p="wid.${n}.l">${[...Array(11)].map((_,i)=>`<option value="${i}"${i==l?' selected':''}>${i?'Lv '+i:'None'}</option>`).join('')}</select></label>${l?`<small>Lethality +${widLeth(n)}%${sk?`<br>Rally ${WID[n]=='a'?'Attack':'Lethality'} +${sk}%`:''}</small>`:''}`}
 function bonus(){ // non-hero-skill bonuses
  const a=[0,0,0],l=[0,0,0];let pa=0,ea=0,el=0,ra=0,rl=0;const P={};
  PETS.forEach(([n,r,k])=>{const l=petLvl(n,r);pa+=passive(r,l);if(petStage(n,r)){ra+=+S.pets[n].ra||0;rl+=+S.pets[n].rl||0}if(S.pets[n]?.on&&k)P[k]=(P[k]||0)+skillVal(n,l)});
